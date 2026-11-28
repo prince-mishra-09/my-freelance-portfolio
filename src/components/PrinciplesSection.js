@@ -33,7 +33,7 @@ export default function PrinciplesSection() {
         {/* Left Column: Manifesto Introduction */}
         <div className={styles.introColumn}>
           <h2 className={styles.title}>
-            A website shouldn't just look good.<br />
+            A website shouldn&apos;t just look good.<br />
             It should do a job.
           </h2>
           <p className={styles.supportingCopy}>

@@ -2,6 +2,7 @@
   border-top: 1px solid var(--border-color);
   padding: var(--space-12) 0 var(--space-6);
   margin-top: var(--space-12);
+  background-color: var(--bg-primary);
 }
 
 .footerTop {
@@ -11,15 +12,16 @@
   margin-bottom: var(--space-8);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .footerTop {
     flex-direction: row;
     justify-content: space-between;
+    gap: var(--space-12);
   }
 }
 
 .brand {
-  max-width: 300px;
+  max-width: 340px;
 }
 
 .logo {
@@ -28,24 +30,43 @@
   letter-spacing: 0.05em;
   display: block;
   margin-bottom: var(--space-2);
+  color: var(--text-primary);
 }
 
 .tagline {
   color: var(--text-secondary);
   font-size: 0.875rem;
+  line-height: 1.5;
+  margin-bottom: var(--space-3);
+}
+
+.locationTag {
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 .links {
   display: flex;
-  gap: var(--space-12);
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .links {
+    flex-direction: row;
+    gap: var(--space-10);
+    flex-wrap: wrap;
+  }
 }
 
 .columnTitle {
   font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   margin-bottom: var(--space-4);
   color: var(--text-secondary);
+  font-weight: 700;
 }
 
 .linkColumn ul {
@@ -55,19 +76,52 @@
 }
 
 .linkColumn a {
+  font-size: 0.875rem;
   font-weight: 500;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.channelLink {
+  display: inline-flex;
+  align-items: center;
 }
 
 .linkColumn a:hover {
   color: var(--accent-color);
 }
 
+.whatsAppLink {
+  color: #15803D !important;
+  font-weight: 600 !important;
+}
+
+.whatsAppLink:hover {
+  color: #16A34A !important;
+}
+
 .footerBottom {
   border-top: 1px solid var(--border-color);
   padding-top: var(--space-6);
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: var(--space-2);
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 768px) {
+  .footerBottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.bottomNote {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
 }

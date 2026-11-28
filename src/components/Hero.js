@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import Button from './Button';
+import { WhatsAppIcon, CheckIcon } from './Icons';
 import styles from './Hero.module.css';
 
 export default function Hero() {
@@ -10,7 +11,10 @@ export default function Hero() {
         
         {/* Left Column: Typography & CTAs */}
         <div className={styles.content}>
-          <p className={styles.eyebrow}>Web Design & Development</p>
+          <div className={styles.eyebrowWrapper}>
+            <span className={styles.verifiedDot}></span>
+            <p className={styles.eyebrow}>Web Design &amp; Development · For Indian Businesses</p>
+          </div>
           
           <h1 className={styles.headline}>
             Websites that make <br className={styles.desktopBreak} />
@@ -19,24 +23,48 @@ export default function Hero() {
           </h1>
           
           <p className={styles.description}>
-            I design and develop modern websites for clinics, professional firms, showrooms, premium brands and growing businesses — built to earn trust and generate enquiries.
+            I design and develop custom, fast, high-trust websites for clinics, professional firms, showrooms, and growing businesses across India — engineered to build instant credibility and generate genuine customer enquiries.
           </p>
           
           <div className={styles.ctaGroup}>
             <Button href="/contact" variant="primary" className={styles.primaryCta}>
-              Start a Project &rarr;
+              Start Your Project &rarr;
             </Button>
-            <Button href="/work" variant="secondary" className={styles.secondaryCta}>
-              View Selected Work
+            <Button href="/pricing" variant="secondary" className={styles.secondaryCta}>
+              View Pricing (₹)
             </Button>
+            <a 
+              href="https://api.whatsapp.com/send?phone=919889338352&text=Hi%20Prince%2C%20I'm%20interested%20in%20discussing%20a%20website%20project%20for%20my%20business" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className={styles.whatsappPill}
+              aria-label="Direct WhatsApp Chat"
+            >
+              <WhatsAppIcon size={18} className={styles.waIcon} />
+              <span>WhatsApp Quick Chat</span>
+            </a>
           </div>
           
           <div className={styles.proofRow}>
-            <span>Business websites</span>
+            <div className={styles.proofItem}>
+              <CheckIcon size={14} className={styles.checkIcon} />
+              <span>Direct with Developer</span>
+            </div>
             <span className={styles.dot}>&bull;</span>
-            <span>06 projects</span>
+            <div className={styles.proofItem}>
+              <CheckIcon size={14} className={styles.checkIcon} />
+              <span>Starting from ₹14,999</span>
+            </div>
             <span className={styles.dot}>&bull;</span>
-            <span>Multiple industries</span>
+            <div className={styles.proofItem}>
+              <CheckIcon size={14} className={styles.checkIcon} />
+              <span>7–14 Day Delivery</span>
+            </div>
+            <span className={styles.dot}>&bull;</span>
+            <div className={styles.proofItem}>
+              <CheckIcon size={14} className={styles.checkIcon} />
+              <span>100% Asset Ownership</span>
+            </div>
           </div>
         </div>
 
@@ -50,11 +78,12 @@ export default function Hero() {
                 <span className={styles.dotRed}></span>
                 <span className={styles.dotYellow}></span>
                 <span className={styles.dotGreen}></span>
+                <span className={styles.browserUrl}>xwaked.com/work/taxpex</span>
               </div>
               <div className={styles.frameContent}>
                 <Image 
                   src="/images/projects/taxpex/taxpex-desktop.webp" 
-                  alt="Taxpex desktop website preview" 
+                  alt="Taxpex desktop business website preview designed by Xwaked" 
                   fill
                   style={{ objectFit: 'cover', objectPosition: 'top' }}
                   priority 
@@ -69,7 +98,7 @@ export default function Hero() {
               <div className={styles.frameContent}>
                 <Image 
                   src="/images/projects/interior/interior-design-mobile.webp" 
-                  alt="Interior Design mobile website preview" 
+                  alt="Interior Design mobile website preview designed by Xwaked" 
                   fill
                   style={{ objectFit: 'cover', objectPosition: 'top' }}
                   priority 

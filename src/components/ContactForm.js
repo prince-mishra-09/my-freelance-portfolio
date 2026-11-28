@@ -1,270 +1,366 @@
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { ZapIcon, FileTextIcon, LockIcon, WhatsAppIcon, CheckIcon } from './Icons';
 import styles from './ContactForm.module.css';
 
-const stepsData = [
-  {
-    id: "need",
-    title: "What do you need?",
-    type: "radio",
-    options: ["New Website", "Website Redesign", "E-commerce", "Landing Page", "Not Sure Yet"]
-  },
-  {
-    id: "businessType",
-    title: "What type of business is it?",
-    type: "radio",
-    options: ["Accounting / Professional", "Healthcare", "Retail / Showroom", "Interior / Architecture", "E-commerce", "Other"]
-  },
-  {
-    id: "goal",
-    title: "What is the website supposed to achieve?",
-    type: "radio",
-    options: ["Get more enquiries", "Build trust", "Showcase services", "Sell products", "Improve existing website", "Other"]
-  },
-  {
-    id: "budget",
-    title: "Budget range",
-    type: "radio",
-    options: ["₹5k–₹10k", "₹10k–₹25k", "₹25k–₹50k", "₹50k+", "Not sure yet"]
-  },
-  {
-    id: "details",
-    title: "Project details",
-    type: "textarea",
-    placeholder: "Tell me a bit about what you're trying to build..."
-  },
-  {
-    id: "contact",
-    title: "Your details",
-    type: "contact_fields"
-  }
-];
-
 export default function ContactForm() {
-  const [currentStep, setCurrentStep] = useState(0);
+  const [formMode, setFormMode] = useState('quick'); // 'quick' | 'detailed'
   const [formData, setFormData] = useState({
-    need: "",
-    businessType: "",
-    goal: "",
-    budget: "",
-    details: "",
-    name: "",
-    email: "",
-    phone: ""
+    name: '',
+    phone: '',
+    email: '',
+    service: 'Business Website',
+    businessType: '',
+    budget: '₹15k–₹30k (Growth)',
+    details: '',
+    honeypot: '' // Spam trap for automated bots
   });
-  const [isSubmitted, setIsSubmitted] = useState(false);
+
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
-  const handleNext = () => {
-    // Basic validation before proceeding
-    const currentConfig = stepsData[currentStep];
-    
-    if (currentConfig.type === 'radio' && !formData[currentConfig.id]) {
-      setError("Please select an option to continue.");
-      return;
-    }
-    if (currentConfig.type === 'textarea' && !formData[currentConfig.id].trim()) {
-      setError("Please provide a brief description.");
-      return;
+  const servicesList = [
+    'Business Website',
+    'Clinic & Healthcare Website',
+    'Showroom / Retail Showcase',
+    'E-Commerce & Digital Store',
+    'Existing Website Redesign',
+    'Custom Web Application'
+  ];
+
+  const budgetOptions = [
+    '₹12k–₹18k (Starter / Basic)',
+    '₹25k–₹38k (Growth / Most Popular)',
+    '₹45k+ (Custom / E-Commerce)',
+    'Need Advice / Custom Quote'
+  ];
+
+  const validate = () => {
+    const errors = {};
+    if (!formData.name.trim()) {
+      errors.name = 'Please enter your full name.';
     }
 
-    setError("");
-    if (currentStep < stepsData.length - 1) {
-      setCurrentStep(curr => curr + 1);
+    if (!formData.phone.trim()) {
+      errors.phone = 'WhatsApp / phone number is required.';
+    } else {
+      // Clean up phone number to check digits
+      const digits = formData.phone.replace(/[^0-9]/g, '');
+      if (digits.length < 10) {
+        errors.phone = 'Please enter a valid 10-digit Indian phone number.';
+      }
     }
+
+    if (!formData.email.trim()) {
+      errors.email = 'Please enter your email address.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      errors.email = 'Please enter a valid email address.';
+    }
+
+    setFieldErrors(errors);
+    return Object.keys(errors).length === 0;
   };
 
-  const handleBack = () => {
-    setError("");
-    if (currentStep > 0) {
-      setCurrentStep(curr => curr - 1);
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (fieldErrors[name]) {
+      setFieldErrors(prev => ({ ...prev, [name]: '' }));
     }
+    if (error) setError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim()) {
-      setError("Name and Email are required.");
-      return;
-    }
-    
-    setError("");
+    if (!validate()) return;
+
+    setError('');
     setIsSubmitting(true);
 
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.error || 'Failed to send message.');
+        throw new Error(result.error || 'Failed to submit inquiry.');
       }
 
       setIsSubmitted(true);
     } catch (err) {
-      setError(err.message || "An unexpected error occurred. Please try again or contact via WhatsApp.");
+      setError(
+        err.message || 
+        'Could not submit inquiry right now. Please reach out directly on WhatsApp.'
+      );
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleSelect = (field, value) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    setError("");
-    // Automatically advance on radio select for frictionless UX
-    setTimeout(() => {
-      if (currentStep < stepsData.length - 1) {
-        setCurrentStep(curr => curr + 1);
-      }
-    }, 400);
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    if (error) setError("");
-  };
-
   if (isSubmitted) {
     return (
-      <div className={styles.successState}>
+      <div className={styles.successBox}>
         <div className={styles.successIcon}>
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 6L9 17L4 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+          <CheckIcon size={28} />
         </div>
-        <h3 className={styles.successTitle}>Thanks — I've got the basics.</h3>
+        <h3 className={styles.successHeading}>Inquiry Received Successfully!</h3>
         <p className={styles.successMessage}>
-          I'll review the project details and get back to you with the next step.
+          Thank you, <strong>{formData.name}</strong>. I&apos;ve received your project details and will review them shortly.
         </p>
+        <div className={styles.successCard}>
+          <p className={styles.successStep}>
+            <strong>What to expect next:</strong>
+          </p>
+          <ul className={styles.successList}>
+            <li>I will review your business type and requirements.</li>
+            <li>I&apos;ll send you a brief WhatsApp or email note within 4–6 business hours.</li>
+            <li>We&apos;ll schedule a quick 10-minute discovery call to finalize scope and timeline.</li>
+          </ul>
+        </div>
+        <div className={styles.successCta}>
+          <p className={styles.urgentNote}>Need an immediate answer or quotation today?</p>
+          <a 
+            href={`https://api.whatsapp.com/send?phone=919889338352&text=${encodeURIComponent(`Hi Prince, I just submitted an inquiry on your site for ${formData.service}. Looking forward to discussing!`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.successWhatsAppBtn}
+          >
+            <WhatsAppIcon size={18} style={{ marginRight: '6px' }} />
+            <span>Chat directly on WhatsApp &rarr;</span>
+          </a>
+        </div>
       </div>
     );
   }
 
-  const currentConfig = stepsData[currentStep];
-  const progressNumber = `0${currentStep + 1}`.slice(-2);
-
   return (
-    <div className={styles.formContainer}>
-      
-      <div className={styles.progressHeader}>
-        <span className={styles.progressNumber}>{progressNumber}</span>
-        <span className={styles.progressDivider}>/</span>
-        <span className={styles.progressTotal}>06</span>
+    <div className={styles.formCard}>
+      {/* Tab Switcher */}
+      <div className={styles.tabHeader}>
+        <button
+          type="button"
+          className={`${styles.tabBtn} ${formMode === 'quick' ? styles.tabActive : ''}`}
+          onClick={() => setFormMode('quick')}
+        >
+          <span className={styles.tabBtnInner}>
+            <ZapIcon size={15} />
+            <span>Quick Inquiry (30s)</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          className={`${styles.tabBtn} ${formMode === 'detailed' ? styles.tabActive : ''}`}
+          onClick={() => setFormMode('detailed')}
+        >
+          <span className={styles.tabBtnInner}>
+            <FileTextIcon size={15} />
+            <span>Detailed Scope</span>
+          </span>
+        </button>
       </div>
 
-      <div className={styles.questionBlock}>
-        <h2 className={styles.questionTitle}>{currentConfig.title}</h2>
-        
-        {error && <div className={styles.errorMessage} role="alert">{error}</div>}
-
-        <div className={styles.inputArea}>
-          {currentConfig.type === 'radio' && (
-            <div className={styles.radioGrid}>
-              {currentConfig.options.map((opt, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  className={`${styles.radioOption} ${formData[currentConfig.id] === opt ? styles.selected : ''}`}
-                  onClick={() => handleSelect(currentConfig.id, opt)}
-                  aria-pressed={formData[currentConfig.id] === opt}
-                >
-                  <span className={styles.radioDot}></span>
-                  {opt}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {currentConfig.type === 'textarea' && (
-            <textarea
-              name={currentConfig.id}
-              className={styles.textarea}
-              placeholder={currentConfig.placeholder}
-              value={formData[currentConfig.id]}
-              onChange={handleChange}
-              rows={6}
-              aria-label={currentConfig.title}
-            />
-          )}
-
-          {currentConfig.type === 'contact_fields' && (
-            <div className={styles.contactFields}>
-              <div className={styles.fieldGroup}>
-                <label htmlFor="name" className={styles.label}>Name</label>
-                <input
-                  id="name"
-                  type="text"
-                  name="name"
-                  className={styles.input}
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Jane Doe"
-                />
-              </div>
-              <div className={styles.fieldGroup}>
-                <label htmlFor="email" className={styles.label}>Email</label>
-                <input
-                  id="email"
-                  type="email"
-                  name="email"
-                  className={styles.input}
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="jane@example.com"
-                />
-              </div>
-              <div className={styles.fieldGroup}>
-                <label htmlFor="phone" className={styles.label}>WhatsApp / Phone</label>
-                <input
-                  id="phone"
-                  type="tel"
-                  name="phone"
-                  className={styles.input}
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder="+1 (555) 000-0000"
-                />
-              </div>
-            </div>
-          )}
+      <form onSubmit={handleSubmit} noValidate className={styles.form}>
+        {/* Anti-spam Honeypot Field (Invisible to human users) */}
+        <div className={styles.honeypot} aria-hidden="true">
+          <input
+            type="text"
+            name="honeypot"
+            value={formData.honeypot}
+            onChange={handleChange}
+            tabIndex="-1"
+            autoComplete="off"
+          />
         </div>
-      </div>
 
-      <div className={styles.controls}>
-        {currentStep > 0 && (
-          <button type="button" onClick={handleBack} className={styles.backButton}>
-            &larr; Back
-          </button>
-        )}
-        
-        {currentConfig.type !== 'radio' && currentStep < stepsData.length - 1 && (
-          <button type="button" onClick={handleNext} className="btn-primary">
-            Continue &rarr;
-          </button>
+        {error && (
+          <div className={styles.errorAlert} role="alert">
+            <p>{error}</p>
+            <a 
+              href="https://api.whatsapp.com/send?phone=919889338352&text=Hi%20Prince%2C%20I'm%20trying%20to%20send%20an%20enquiry%20via%20your%20website%20form" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.errorWhatsAppLink}
+            >
+              Message Prince directly on WhatsApp &rarr;
+            </a>
+          </div>
         )}
 
-        {currentStep === stepsData.length - 1 && (
-          <button 
-            type="button" 
-            onClick={handleSubmit} 
-            className="btn-primary"
+        <div className={styles.fieldsGrid}>
+          {/* Full Name */}
+          <div className={styles.fieldGroup}>
+            <label htmlFor="name" className={styles.label}>
+              Your Name <span className={styles.required}>*</span>
+            </label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="e.g. Dr. Rajesh Sharma or Priya Patel"
+              className={`${styles.input} ${fieldErrors.name ? styles.inputError : ''}`}
+              required
+            />
+            {fieldErrors.name && <span className={styles.fieldErrorText}>{fieldErrors.name}</span>}
+          </div>
+
+          {/* WhatsApp / Phone */}
+          <div className={styles.fieldGroup}>
+            <label htmlFor="phone" className={styles.label}>
+              WhatsApp / Mobile Number <span className={styles.required}>*</span>
+            </label>
+            <div className={styles.phoneInputWrapper}>
+              <span className={styles.phonePrefix}>+91</span>
+              <input
+                id="phone"
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="98765 43210"
+                className={`${styles.input} ${styles.inputWithPrefix} ${fieldErrors.phone ? styles.inputError : ''}`}
+                required
+              />
+            </div>
+            {fieldErrors.phone ? (
+              <span className={styles.fieldErrorText}>{fieldErrors.phone}</span>
+            ) : (
+              <span className={styles.fieldHelpText}>Used strictly for project updates & quick quotes. No spam.</span>
+            )}
+          </div>
+        </div>
+
+        <div className={styles.fieldsGrid}>
+          {/* Email Address */}
+          <div className={styles.fieldGroup}>
+            <label htmlFor="email" className={styles.label}>
+              Email Address <span className={styles.required}>*</span>
+            </label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="you@yourbusiness.com"
+              className={`${styles.input} ${fieldErrors.email ? styles.inputError : ''}`}
+              required
+            />
+            {fieldErrors.email && <span className={styles.fieldErrorText}>{fieldErrors.email}</span>}
+          </div>
+
+          {/* Service Needed */}
+          <div className={styles.fieldGroup}>
+            <label htmlFor="service" className={styles.label}>
+              Service You Need
+            </label>
+            <select
+              id="service"
+              name="service"
+              value={formData.service}
+              onChange={handleChange}
+              className={styles.select}
+            >
+              {servicesList.map((svc) => (
+                <option key={svc} value={svc}>{svc}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* Detailed Mode Fields */}
+        {formMode === 'detailed' && (
+          <div className={styles.detailedSection}>
+            <div className={styles.fieldsGrid}>
+              <div className={styles.fieldGroup}>
+                <label htmlFor="businessType" className={styles.label}>
+                  Industry / Business Type
+                </label>
+                <input
+                  id="businessType"
+                  type="text"
+                  name="businessType"
+                  value={formData.businessType}
+                  onChange={handleChange}
+                  placeholder="e.g. Dental Clinic, CA Firm, Tile Showroom"
+                  className={styles.input}
+                />
+              </div>
+
+              <div className={styles.fieldGroup}>
+                <label htmlFor="budget" className={styles.label}>
+                  Approximate Budget (₹)
+                </label>
+                <select
+                  id="budget"
+                  name="budget"
+                  value={formData.budget}
+                  onChange={handleChange}
+                  className={styles.select}
+                >
+                  {budgetOptions.map((b) => (
+                    <option key={b} value={b}>{b}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Project Details */}
+        <div className={styles.fieldGroup}>
+          <label htmlFor="details" className={styles.label}>
+            Brief Project Details {formMode === 'quick' ? '(Optional)' : ''}
+          </label>
+          <textarea
+            id="details"
+            name="details"
+            rows={formMode === 'quick' ? 3 : 5}
+            value={formData.details}
+            onChange={handleChange}
+            placeholder={
+              formMode === 'quick' 
+                ? "Briefly describe your business or what you want the website to do..."
+                : "Mention existing website link, key pages needed, timeline expectations, or design references..."
+            }
+            className={styles.textarea}
+          />
+        </div>
+
+        {/* Submit & Trust Row */}
+        <div className={styles.submitArea}>
+          <button
+            type="submit"
             disabled={isSubmitting}
-            style={{ opacity: isSubmitting ? 0.7 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+            className={styles.submitBtn}
           >
-            {isSubmitting ? 'Sending...' : 'Start the Conversation \u2192'}
+            {isSubmitting ? (
+              <span className={styles.submittingState}>
+                <span className={styles.spinner}></span> Sending inquiry...
+              </span>
+            ) : (
+              'Send Project Inquiry →'
+            )}
           </button>
-        )}
-      </div>
 
+          <div className={styles.privacyNote}>
+            <LockIcon size={14} className={styles.lockIcon} />
+            <span>
+              Privacy guaranteed. No promotional spam. By submitting, you agree to our{' '}
+              <Link href="/privacy" className={styles.privacyLink}>Privacy Policy</Link>.
+            </span>
+          </div>
+        </div>
+      </form>
     </div>
   );
 }

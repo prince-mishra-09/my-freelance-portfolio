@@ -12,6 +12,23 @@ export async function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const project = projects.find(p => p.slug.split('/').pop() === slug);
+  if (!project) return { title: 'Case Study | Xwaked' };
+
+  return {
+    title: `${project.title} — Case Study | Xwaked`,
+    description: project.description || `Website design and development case study for ${project.title}.`,
+    openGraph: {
+      title: `${project.title} — Case Study | Xwaked`,
+      description: project.description,
+      url: `https://xwaked.com${project.slug}`,
+      images: project.coverImage ? [{ url: `https://xwaked.com${project.coverImage}` }] : [],
+    }
+  };
+}
+
 export default async function CaseStudyPage({ params }) {
   const { slug } = await params;
   

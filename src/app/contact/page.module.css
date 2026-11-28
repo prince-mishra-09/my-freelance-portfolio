@@ -1,19 +1,19 @@
 .contactPage {
   min-height: calc(100vh - var(--header-height));
-  padding: var(--space-12) 0 var(--space-24);
+  padding: var(--space-8) 0 var(--space-16);
   background-color: var(--bg-primary);
 }
 
 .layout {
   display: flex;
   flex-direction: column;
-  gap: var(--space-12);
+  gap: var(--space-8);
 }
 
 @media (min-width: 1024px) {
   .layout {
     flex-direction: row;
-    gap: var(--space-24);
+    gap: var(--space-16);
     align-items: flex-start;
   }
 }
@@ -21,43 +21,80 @@
 /* Sidebar */
 .sidebar {
   flex: 1;
-  max-width: 500px;
+  max-width: 520px;
 }
 
 @media (min-width: 1024px) {
   .sidebar {
     position: sticky;
-    top: calc(var(--header-height) + var(--space-12));
+    top: calc(var(--header-height) + var(--space-8));
   }
 }
 
 .heading {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
   color: var(--text-primary);
 }
 
 .supportingCopy {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   color: var(--text-secondary);
   line-height: 1.6;
-  margin-bottom: var(--space-12);
+  margin-bottom: var(--space-6);
+}
+
+.trustBadges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  padding: var(--space-5);
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.badgeItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.badgeIcon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.badgeItem strong {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.badgeItem p {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin: 0;
 }
 
 .directContact {
-  padding-top: var(--space-8);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--border-color);
 }
 
 .directTitle {
-  font-size: 0.875rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   color: var(--text-secondary);
-  margin-bottom: var(--space-4);
-  font-weight: 500;
+  margin-bottom: var(--space-3);
+  font-weight: 700;
 }
 
 .contactLinks {
@@ -67,20 +104,45 @@
 }
 
 .contactLinks a {
-  font-size: 1.125rem;
-  font-weight: 500;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--text-primary);
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  transition: color 0.2s ease;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
 .contactLinks a:hover {
-  color: var(--accent-color);
+  border-color: var(--text-primary);
+  transform: translateX(3px);
+  opacity: 1;
+}
+
+.channelIcon {
+  font-size: 1.125rem;
+}
+
+.channelArrow {
+  margin-left: auto;
+  color: var(--text-secondary);
+}
+
+.whatsAppLink:hover {
+  color: #16A34A !important;
+  border-color: #25D366 !important;
+}
+
+.emailLink:hover {
+  color: var(--accent-color) !important;
 }
 
 /* Form Area */
 .formArea {
-  flex: 1.5;
+  flex: 1.4;
   width: 100%;
 }

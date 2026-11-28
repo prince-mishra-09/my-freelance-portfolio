@@ -5,28 +5,38 @@ import styles from './ServicesSection.module.css';
 const services = [
   {
     num: "01",
-    title: "Business Websites",
-    description: "For professional firms, consultants, agencies and local businesses."
+    id: "business",
+    title: "Corporate & CA Firm Websites",
+    description: "For accounting firms, consultants, legal advisors and B2B services that need to earn client trust before the first call.",
+    href: "/services#business"
   },
   {
     num: "02",
+    id: "clinic",
     title: "Clinic & Healthcare Websites",
-    description: "For doctors, clinics and hospitals where credibility and clarity matter."
+    description: "For doctors, multi-specialty clinics and hospitals where patient clarity, doctor credentials and 1-tap WhatsApp booking matter most.",
+    href: "/services#clinic"
   },
   {
     num: "03",
-    title: "E-commerce Websites",
-    description: "For businesses that need product discovery, trust and a smoother buying journey."
+    id: "showroom",
+    title: "Showroom & Retail Showcase",
+    description: "For tile, marble, sanitaryware, optical and furniture showrooms wanting digital catalog discovery that drives showroom footfall.",
+    href: "/services#showroom"
   },
   {
     num: "04",
-    title: "Premium Brand Websites",
-    description: "For interior studios, architects, creative businesses and premium brands."
+    id: "ecommerce",
+    title: "E-Commerce & Digital Storefronts",
+    description: "For brands that need ultra-fast mobile catalog browsing, smooth Razorpay/Cashfree checkout, and WhatsApp order flow.",
+    href: "/services#ecommerce"
   },
   {
     num: "05",
-    title: "Website Redesigns",
-    description: "For businesses whose current website no longer reflects the quality of their work."
+    id: "redesign",
+    title: "Website Redesign & Conversion Overhaul",
+    description: "For established businesses whose current website is slow, outdated, looks broken on smartphones, or brings zero enquiries.",
+    href: "/services#redesign"
   }
 ];
 
@@ -35,15 +45,26 @@ export default function ServicesSection() {
     <Section id="services" className={styles.servicesSection}>
       
       <div className={styles.header}>
-        <h2 className={styles.title}>What I build for businesses</h2>
+        <div style={{
+          fontFamily: 'var(--font-mono)',
+          fontSize: '0.75rem',
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          letterSpacing: '0.1em',
+          color: 'var(--accent-color)',
+          marginBottom: '8px'
+        }}>
+          Tailored Solutions
+        </div>
+        <h2 className={styles.title}>What I build for Indian businesses</h2>
         <p className={styles.subtitle}>
-          From a first website to a complete digital storefront, I design around the business, the customer and the action that matters most.
+          From a first credible presence to a high-converting digital storefront, every website is engineered around your specific industry, your buyers, and the action that matters most.
         </p>
       </div>
 
       <div className={styles.servicesList}>
         {services.map((service, idx) => (
-          <Link key={idx} href="/contact" className={styles.serviceRow}>
+          <Link key={idx} href={service.href} className={styles.serviceRow}>
             <div className={styles.rowLeft}>
               <span className={styles.number}>{service.num}</span>
               <h3 className={styles.serviceTitle}>{service.title}</h3>
@@ -63,10 +84,20 @@ export default function ServicesSection() {
       </div>
 
       <div className={styles.footer}>
-        <p className={styles.footerText}>Not sure what your business needs?</p>
-        <Link href="/contact" className={styles.footerCta}>
-          Let's figure it out &rarr;
-        </Link>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <p className={styles.footerText}>Not sure which solution fits your business?</p>
+          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+            Transparent fixed packages starting from ₹14,999.
+          </span>
+        </div>
+        <div style={{ display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <Link href="/services" className={styles.footerCta}>
+            View full service deliverables &rarr;
+          </Link>
+          <Link href="/pricing" style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+            Compare pricing packages &rarr;
+          </Link>
+        </div>
       </div>
 
     </Section>

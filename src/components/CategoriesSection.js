@@ -41,7 +41,7 @@ export default function CategoriesSection() {
           Built for businesses that need to be taken seriously.
         </h2>
         <p className={styles.description}>
-          Different businesses need different digital experiences. The goal isn't to use the same template everywhere — it's to understand what the customer needs to see, trust and do.
+          Different businesses need different digital experiences. The goal isn&apos;t to use the same template everywhere — it&apos;s to understand what the customer needs to see, trust and do.
         </p>
       </div>
 

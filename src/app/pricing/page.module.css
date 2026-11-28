@@ -1,0 +1,168 @@
+.pricingPage {
+  padding-top: var(--space-8);
+}
+
+.pageHeader {
+  padding: var(--space-12) 0 var(--space-8);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.headerContainer {
+  max-width: 800px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-color);
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.sectionWrapper {
+  margin-top: var(--space-6);
+}
+
+/* Guarantee Section */
+.guaranteeSection {
+  padding: var(--space-16) 0;
+  border-top: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+}
+
+.guaranteeHeader {
+  max-width: 680px;
+  margin-bottom: var(--space-12);
+}
+
+.guaranteeTitle {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+
+.guaranteeSubtitle {
+  font-size: 1.0625rem;
+  color: var(--text-secondary);
+}
+
+.guaranteeGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .guaranteeGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.guaranteeCard {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.guaranteeIcon {
+  font-size: 1.75rem;
+  margin-bottom: var(--space-2);
+}
+
+.guaranteeCardTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.guaranteeCardText {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* FAQ Section */
+.faqSection {
+  padding: var(--space-16) 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.faqHeader {
+  max-width: 700px;
+  margin-bottom: var(--space-12);
+}
+
+.faqEyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.faqTitle {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 900px;
+}
+
+.faqItem {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: var(--space-6);
+}
+
+.faqQuestion {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.faqNum {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.faqAnswer {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}

@@ -38,7 +38,7 @@ export default function ProcessSection() {
       <div className={styles.header}>
         <h2 className={styles.title}>A simple process. No mystery.</h2>
         <p className={styles.subtitle}>
-          You shouldn't need to wonder what happens after you say yes. Here's how a typical project moves from idea to launch.
+          You shouldn&apos;t need to wonder what happens after you say yes. Here&apos;s how a typical project moves from idea to launch.
         </p>
       </div>
 

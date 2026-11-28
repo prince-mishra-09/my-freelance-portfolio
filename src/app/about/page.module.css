@@ -1,37 +1,324 @@
-.pageWrapper {
-  padding-top: 15vh;
-  padding-bottom: var(--space-24);
-  background-color: var(--bg-primary);
-  min-height: 100vh;
+.aboutPage {
+  padding-top: var(--space-8);
 }
 
-.container {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 var(--space-6);
+.pageHeader {
+  padding: var(--space-12) 0 var(--space-8);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.headerContainer {
+  max-width: 820px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-color);
+  margin-bottom: var(--space-3);
 }
 
 .title {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  margin-bottom: var(--space-8);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
 }
 
-.content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  font-size: 1.25rem;
+.subtitle {
+  font-size: 1.125rem;
   line-height: 1.6;
   color: var(--text-secondary);
 }
 
-.content p {
+.subtitle strong {
+  color: var(--text-primary);
+}
+
+/* Founder Section */
+.founderSection {
+  padding: var(--space-16) 0;
+}
+
+.founderLayout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .founderLayout {
+    flex-direction: row;
+    gap: var(--space-16);
+    align-items: flex-start;
+  }
+}
+
+/* Left Profile Card */
+.profileCard {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .profileCard {
+    width: 380px;
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-8));
+    flex-shrink: 0;
+  }
+}
+
+.photoContainer {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.photoWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  background-color: #EAEAE6;
+  overflow: hidden;
+}
+
+.photoImg {
+  transition: transform 0.3s ease;
+}
+
+.photoContainer:hover .photoImg {
+  transform: scale(1.02);
+}
+
+.photoNote {
+  padding: var(--space-4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.photoNote strong {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.photoNote p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.locationBadge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+.quickFacts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--space-4) 0;
+}
+
+.factRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.factLabel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.factValue {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.profileWhatsAppBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #25D366;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  text-align: center;
+}
+
+.profileWhatsAppBtn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+/* Right Story Content */
+.storyContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.storyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.blockTitle {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.storyBlock p {
+  font-size: 1.0625rem;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+.commitmentsList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .commitmentsList {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.commitmentItem {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.itemNumber {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.commitmentItem h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.commitmentItem p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
   margin: 0;
 }
 
-.highlight {
+/* Comparison Section */
+.comparisonSection {
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--space-16) 0;
+}
+
+.compHeader {
+  max-width: 700px;
+  margin-bottom: var(--space-8);
+}
+
+.compEyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-color);
+  margin-bottom: var(--space-2);
+}
+
+.compHeader h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-primary);
+}
+
+.compTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 640px;
+}
+
+.compTable th, .compTable td {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9375rem;
+}
+
+.compTable th {
+  background: #FFFFFF;
+  font-weight: 700;
   color: var(--text-primary);
-  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.highlightCol {
+  background: rgba(49, 87, 255, 0.04);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.compTable th.highlightCol {
+  background: rgba(49, 87, 255, 0.08);
+  color: var(--accent-color);
 }
