@@ -5,27 +5,34 @@ import styles from './CategoriesSection.module.css';
 const categories = [
   {
     num: "01",
+    title: "3D Interactive & Fashion",
+    tags: "Ongoing · 3D GLB Viewer · Virtual Wardrobe",
+    href: "/work/atelier-kora",
+    projectContext: "Atelier Kora"
+  },
+  {
+    num: "02",
     title: "Professional Services",
     tags: "Accounting · Consulting · CA Firms",
     href: "/work/taxpex",
     projectContext: "Taxpex"
   },
   {
-    num: "02",
+    num: "03",
     title: "Healthcare",
     tags: "Clinics · Hospitals · Doctors",
     href: "/work/jk-hospital",
     projectContext: "JK Hospital"
   },
   {
-    num: "03",
+    num: "04",
     title: "Retail & Showrooms",
     tags: "Tiles · Optics · Lifestyle",
     href: "/work/tiles-shop",
     projectContext: "Tiles Shop"
   },
   {
-    num: "04",
+    num: "05",
     title: "Premium Services",
     tags: "Interior · Architecture · Creative",
     href: "/work/interior-design",

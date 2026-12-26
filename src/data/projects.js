@@ -1,15 +1,123 @@
 export const projects = [
   {
+    id: "atelier-kora",
+    title: "Atelier Kora",
+    subtitle: "Quiet Form · Modern Craft",
+    category: "3D Interactive Fashion & Wardrobe",
+    status: "ongoing",
+    statusLabel: "Ongoing Project",
+    liveStatus: "Coming Soon",
+    url: null,
+    slug: "/work/atelier-kora",
+    tier: 1,
+    featured: true,
+    overallProgress: 74,
+    description: "An interactive 3D clothing and virtual wardrobe storefront where shoppers browse garments on a drifting hanging line and inspect pieces inside a real-time 3D viewer.",
+    coverImage: "/images/projects/atelier-kora/atelier-kora-wardrobe.jpg",
+    secondaryImage: "/images/projects/atelier-kora/atelier-kora-3d-product.jpg",
+    filterTag: "Ongoing",
+    tags: ["3D GLB Viewer", "Interactive Wardrobe", "AI Stylist", "Modern Fashion"],
+
+    /* Case Study Extended Schema */
+    positioning: "A tactile, 3D-first clothing storefront reimagining how shoppers explore fabrics, silhouettes, and complete wardrobes online.",
+    metadata: {
+      industry: "Fashion & 3D E-commerce",
+      scope: "3D Interactive UI, Product Experience & Frontend Engineering",
+      website: "Coming Soon (In Development)",
+      year: "2026 · Ongoing"
+    },
+    businessContext: "Standard apparel websites reduce thoughtfully crafted garments to flat grid thumbnails. Atelier Kora is currently being built to bring the calm, physical feeling of browsing a boutique rack into the browser — pairing warm minimalist editorial design with interactive 3D product inspection.",
+    challenge: "Making real-time 3D garment models (GLB) and a smoothly drifting wardrobe line feel effortless, lightweight, and fast — without overwhelming shoppers or losing the clarity needed to pick colour, size, and check out.",
+    objective: "Design and engineer a modern clothing experience where visitors can drift across hanging pieces by category, inspect any garment in 3D from Front, Side, Back, and Detail angles, and ask an integrated AI Stylist for outfit guidance.",
+    strategy: "Instead of a cluttered megastore grid, we introduced a serene virtual clothes line featuring wooden hangers, category filter pills (Shirts, T-Shirts, Dresses, Jackets, Hoodies, Traditional), and hover-to-pause drift controls that naturally encourage exploration.",
+    ux: "Each product page pairs an Interactive 3D · GLB viewer (with Play, Reset, Expand, and Front/Side/Back/Detail view buttons) alongside clean decision tools: colour swatches (Beige, Ivory, Sage), size selector (XS–XL), size guide, stock status, quantity stepper, Add to Bag, Buy Now, and a floating 'Ask Your AI Stylist' assistant.",
+    visualDirection: "Quiet, tactile luxury anchored by warm linen cream, soft sand, muted sage, terracotta discount tags, and deep charcoal ink — pairing editorial serif display typography with crisp sans-serif product details.",
+    palette: [
+      { name: "Linen Cream", hex: "#F5F1E9" },
+      { name: "Warm Sand", hex: "#E5DDD0" },
+      { name: "Charcoal Ink", hex: "#1F1F1D" },
+      { name: "Muted Sage", hex: "#767D71" },
+      { name: "Terracotta", hex: "#C26D4F" }
+    ],
+    keyScreens: [
+      "/images/projects/atelier-kora/atelier-kora-wardrobe.jpg",
+      "/images/projects/atelier-kora/atelier-kora-3d-product.jpg"
+    ],
+    screens: [
+      {
+        src: "/images/projects/atelier-kora/atelier-kora-wardrobe.jpg",
+        label: "Interactive Wardrobe Line",
+        mode: "desktop",
+        caption: "Drifting hanging wardrobe with category filters (All Pieces, Shirts, T-Shirts, Dresses, Jackets, Hoodies, Traditional), pause-drift control, and direct quick-view cards."
+      },
+      {
+        src: "/images/projects/atelier-kora/atelier-kora-3d-product.jpg",
+        label: "3D GLB Product Viewer",
+        mode: "desktop",
+        caption: "Interactive 3D · GLB garment inspection featuring Front, Side, Back, and Detail camera presets, rotate/reset/expand controls, colour swatches, size selector, and AI Stylist."
+      }
+    ],
+    buildProgress: [
+      {
+        phase: "01",
+        title: "Brand Direction & Visual System",
+        status: "completed",
+        percent: 100,
+        detail: "Established the Quiet Form · Modern Craft aesthetic, warm linen/charcoal palette, editorial serif + clean sans typography, and top navigation structure."
+      },
+      {
+        phase: "02",
+        title: "Interactive Hanging Wardrobe Line",
+        status: "completed",
+        percent: 100,
+        detail: "Built the drifting clothesline carousel with wooden hangers, category filter pills covering 14 pieces, pause-drift toggle, and product quick-view overlays."
+      },
+      {
+        phase: "03",
+        title: "3D GLB Garment Viewer & Camera Controls",
+        status: "in_progress",
+        percent: 80,
+        detail: "Integrating optimized GLB clothing models with Front / Side / Back / Detail camera switching, auto-rotate play toggle, reset view, and fullscreen expand."
+      },
+      {
+        phase: "04",
+        title: "AI Stylist & Smart Sizing Guide",
+        status: "in_progress",
+        percent: 65,
+        detail: "Connecting the floating 'Ask Your AI Stylist' drawer to help shoppers pair outfits, compare fabrics, and pick the right oversized or relaxed fit."
+      },
+      {
+        phase: "05",
+        title: "Checkout Flow, Mobile QA & Launch",
+        status: "upcoming",
+        percent: 25,
+        detail: "Finalizing cart/checkout experience, 3D model compression for smooth mobile performance, and preparing the live domain deployment."
+      }
+    ],
+    interactiveHighlights: [
+      "3D GLB Garment Viewer (Front / Side / Back / Detail)",
+      "Drifting Hanging Wardrobe Carousel with Pause Control",
+      "Category Filtering Across 14 Pieces",
+      "Live Colour Swatch & Size Selection",
+      "Floating AI Stylist Companion"
+    ],
+    responsiveExperience: "Ongoing optimization is focused on smooth touch-drag gestures for the wardrobe rack and lightweight GLB asset streaming so 3D previews load cleanly on mobile devices.",
+    decisions: "Chose warm neutral studio backdrops and soft contact shadows inside the 3D stage so linen textures, folds, and garment proportions stay the clear hero rather than flashy neon lighting.",
+    outcome: "Currently in active development. A live preview link will be published here once 3D model optimization and checkout QA are complete — message directly on WhatsApp to request an early walkthrough.",
+    technology: ["Next.js", "React", "Interactive 3D / GLB", "AI Stylist UI", "CSS Modules"]
+  },
+  {
     id: "taxpex",
     title: "Taxpex",
     category: "Accounting & Compliance",
+    status: "completed",
     url: "https://taxpex.vercel.app/",
     slug: "/work/taxpex",
     tier: 1,
     description: "A professional digital presence designed around credibility, clarity and enquiries.",
     coverImage: "/images/projects/taxpex/taxpex-desktop.webp",
     filterTag: "Professional",
-    
+
     /* Case Study Extended Schema */
     positioning: "A professional digital presence designed around credibility, clarity and enquiries.",
     metadata: {
@@ -24,10 +132,48 @@ export const projects = [
     strategy: "We focused on a clean, editorial layout using strong typography and a restrained color palette. The content hierarchy was designed to surface expertise and proof immediately.",
     ux: "Information architecture was simplified into core service pillars. We implemented a sticky navigation and prominent contact paths to ensure the user is never more than one click away from an enquiry.",
     visualDirection: "A calm, professional aesthetic using deep blues and high-contrast typography to evoke stability. Spacing was kept generous to prevent cognitive overload when reading about financial services.",
+    palette: [
+      { name: "Slate Navy", hex: "#0F172A" },
+      { name: "Trust Blue", hex: "#1E40AF" },
+      { name: "Crisp Canvas", hex: "#F8FAFC" },
+      { name: "Border Mist", hex: "#E2E8F0" }
+    ],
     keyScreens: [
       "/images/projects/taxpex/taxpex-screen-1.webp",
       "/images/projects/taxpex/taxpex-screen-2.webp",
       "/images/projects/taxpex/taxpex-screen-3.webp"
+    ],
+    screens: [
+      {
+        src: "/images/projects/taxpex/taxpex-desktop.webp",
+        label: "Hero Overview",
+        mode: "desktop",
+        caption: "Primary landing experience built to communicate trust and direct service access above the fold."
+      },
+      {
+        src: "/images/projects/taxpex/taxpex-screen-1.webp",
+        label: "Service Pillars",
+        mode: "desktop",
+        caption: "Structured breakdown of accounting, taxation, and compliance services in clear business language."
+      },
+      {
+        src: "/images/projects/taxpex/taxpex-screen-2.webp",
+        label: "Credibility & Flow",
+        mode: "desktop",
+        caption: "Clean editorial spacing and hierarchy engineered to reduce overwhelm when evaluating financial partners."
+      },
+      {
+        src: "/images/projects/taxpex/taxpex-screen-3.webp",
+        label: "Enquiry Section",
+        mode: "desktop",
+        caption: "Frictionless contact path ensuring prospective clients are never more than one click from an enquiry."
+      }
+    ],
+    interactiveHighlights: [
+      "Sticky Editorial Navigation",
+      "Structured Service Pillar Architecture",
+      "One-Click Consultation Enquiry Flow",
+      "High-Contrast Readable Typography"
     ],
     responsiveExperience: "The editorial layout was carefully adapted for mobile, ensuring that long-form service descriptions remain highly readable without horizontal scrolling or tiny text.",
     decisions: "We opted against using generic stock photography of calculators or handshakes. Instead, we used clean, typographic hero sections and subtle abstract geometric shapes to represent structure.",
@@ -38,6 +184,7 @@ export const projects = [
     id: "jk-hospital",
     title: "JK Hospital",
     category: "Healthcare",
+    status: "completed",
     url: "https://jkhospital-ckt.vercel.app/",
     slug: "/work/jk-hospital",
     tier: 1,
@@ -59,9 +206,35 @@ export const projects = [
     strategy: "We centered the experience around patient intent: finding the right doctor, understanding treatment options, locating the hospital on Google Maps, and contacting the emergency or appointment desk in one tap.",
     ux: "Implemented prominent appointment actions, clear specialty cards (Joint Replacement, Trauma Care, Arthroscopy), doctor profiles with qualification badges, and accessible operating hours.",
     visualDirection: "Soothing clinical blues, clean whites, high legibility typefaces, and authentic department imagery to evoke hygiene and medical competence.",
+    palette: [
+      { name: "Clinical Blue", hex: "#0284C7" },
+      { name: "Deep Care", hex: "#0C4A6E" },
+      { name: "Pure White", hex: "#FFFFFF" },
+      { name: "Calm Tint", hex: "#F0F9FF" }
+    ],
     keyScreens: [
       "/images/projects/jk-hospital/jk-hospital-desktop.webp",
       "/images/projects/jk-hospital/jk-hospital-mobile.webp"
+    ],
+    screens: [
+      {
+        src: "/images/projects/jk-hospital/jk-hospital-desktop.webp",
+        label: "Desktop View",
+        mode: "desktop",
+        caption: "Patient-first desktop layout with clear specialty overview, doctor credentials, and instant appointment calls to action."
+      },
+      {
+        src: "/images/projects/jk-hospital/jk-hospital-mobile.webp",
+        label: "Mobile View",
+        mode: "mobile",
+        caption: "Mobile-optimized emergency and appointment view tailored for families checking details on the go."
+      }
+    ],
+    interactiveHighlights: [
+      "1-Tap Phone & WhatsApp Appointment Paths",
+      "Clear Specialty & Treatment Cards",
+      "Doctor Credential Highlights",
+      "Mobile-First Emergency Accessibility"
     ],
     responsiveExperience: "100% mobile-first optimization so anxious patients or family members can open directions or call the hospital directly from any smartphone.",
     decisions: "Prioritized direct phone and WhatsApp booking over complicated multi-step medical intake forms that frustrate Indian patients.",
@@ -72,6 +245,7 @@ export const projects = [
     id: "interior-design",
     title: "Interior Design",
     category: "Interior / Architecture",
+    status: "completed",
     url: "https://interior-design-omega-five.vercel.app/",
     slug: "/work/interior-design",
     tier: 1,
@@ -93,9 +267,35 @@ export const projects = [
     strategy: "Editorial layout inspired by architectural monographs. Generous whitespace, refined typography, and immersive project galleries that let the craftsmanship speak.",
     ux: "Fluid gallery navigation, project categorization by room and style (Minimalist, Contemporary, Neo-Classical), and a private project inquiry questionnaire.",
     visualDirection: "Warm neutral palette, stone and charcoal tones, restrained contrast, and smooth transitions that reflect luxury residential interiors.",
+    palette: [
+      { name: "Stone Plaster", hex: "#E7E5E4" },
+      { name: "Warm Charcoal", hex: "#292524" },
+      { name: "Bronze Accent", hex: "#A16207" },
+      { name: "Gallery Off-White", hex: "#FAFAF9" }
+    ],
     keyScreens: [
       "/images/projects/interior/interior-design-desktop.webp",
       "/images/projects/interior/interior-design-mobile.webp"
+    ],
+    screens: [
+      {
+        src: "/images/projects/interior/interior-design-desktop.webp",
+        label: "Desktop Monograph",
+        mode: "desktop",
+        caption: "Edge-to-edge architectural presentation with editorial typography and generous breathing room."
+      },
+      {
+        src: "/images/projects/interior/interior-design-mobile.webp",
+        label: "Mobile Experience",
+        mode: "mobile",
+        caption: "Smooth vertical visual flow built to retain high visual fidelity on smartphone screens."
+      }
+    ],
+    interactiveHighlights: [
+      "Monograph-Style Visual Gallery",
+      "Room & Aesthetic Categorization",
+      "Optimized High-Res WebP Delivery",
+      "Private Consultation Inquiry Flow"
     ],
     responsiveExperience: "Adaptive grid layout ensuring edge-to-edge photography renders crisply on both Retina MacBook screens and mobile devices.",
     decisions: "Used next/image with WebP compression to deliver pristine visual fidelity while maintaining sub-second load times.",
@@ -106,6 +306,7 @@ export const projects = [
     id: "tiles-shop",
     title: "Tiles Shop",
     category: "Retail / Showroom",
+    status: "completed",
     url: "https://tiles-shop-rho.vercel.app/",
     slug: "/work/tiles-shop",
     tier: 1,
@@ -127,8 +328,28 @@ export const projects = [
     strategy: "Categorized products into living room, bathroom, kitchen, and exterior collections. Placed instant WhatsApp and location buttons prominently.",
     ux: "High-resolution texture zoom, dimensional specifications (600x1200mm, 800x1600mm), surface finish tags, and 1-tap quote requests.",
     visualDirection: "Earthy neutral background allowing the marble veining and tile textures to stand out prominently.",
+    palette: [
+      { name: "Travertine", hex: "#E6DFD5" },
+      { name: "Espresso Slate", hex: "#2D2926" },
+      { name: "Clay Neutral", hex: "#9A8F82" },
+      { name: "Showroom White", hex: "#F7F5F2" }
+    ],
     keyScreens: [
       "/images/projects/tiles-shop/tiles-shop-desktop.webp"
+    ],
+    screens: [
+      {
+        src: "/images/projects/tiles-shop/tiles-shop-desktop.webp",
+        label: "Digital Showroom",
+        mode: "desktop",
+        caption: "Product-led catalog showcasing marble finishes, dimensions, and direct WhatsApp price inquiries."
+      }
+    ],
+    interactiveHighlights: [
+      "Collection & Room-Based Discovery",
+      "Dimension & Surface Finish Specifications",
+      "1-Tap WhatsApp Quote & Stock Check",
+      "Showroom Footfall Conversion Flow"
     ],
     responsiveExperience: "Mobile-optimized touch gestures for scrolling through texture swatches and showroom galleries.",
     decisions: "Avoided unnecessary online cart checkout, as Indian tile purchases require custom quantity calculation (sq. ft / boxes), shipping logistics, and dealer negotiations.",
@@ -139,6 +360,7 @@ export const projects = [
     id: "luckoptic",
     title: "LuckOptic",
     category: "Optical E-commerce",
+    status: "completed",
     url: "https://luckoptic.vercel.app/",
     slug: "/work/luckoptic",
     tier: 2,
@@ -160,8 +382,28 @@ export const projects = [
     strategy: "Minimalist product cards, multiple angle photography, frame size filters (Narrow, Medium, Wide), and clear prescription lens guides.",
     ux: "Instant filter search, quick view modals, smooth cart slide-over, and 1-click WhatsApp order confirmation option.",
     visualDirection: "High-contrast monochrome palette with clean typographic styling to match contemporary lifestyle and eyewear fashion brands.",
+    palette: [
+      { name: "Optical Black", hex: "#111111" },
+      { name: "Studio White", hex: "#FAFAFA" },
+      { name: "Frame Graphite", hex: "#525252" },
+      { name: "Lens Tint", hex: "#3B82F6" }
+    ],
     keyScreens: [
       "/images/projects/luckoptic/luckoptic-desktop.webp"
+    ],
+    screens: [
+      {
+        src: "/images/projects/luckoptic/luckoptic-desktop.webp",
+        label: "Eyewear Storefront",
+        mode: "desktop",
+        caption: "High-contrast eyewear discovery layout with frame sizing clarity and streamlined mobile shopping."
+      }
+    ],
+    interactiveHighlights: [
+      "Frame Fit & Width Filtering",
+      "Prescription Lens Guidance UI",
+      "Slide-Over Cart Experience",
+      "WhatsApp Order Confirmation Option"
     ],
     responsiveExperience: "Supercharged for mobile buying with sticky 'Add to Bag' buttons and thumb-friendly navigation.",
     decisions: "Kept the frontend decoupled on Next.js to achieve sub-1.5s page loads, far outperforming standard bloated Shopify stores.",
@@ -172,6 +414,7 @@ export const projects = [
     id: "ecommerce",
     title: "E-commerce",
     category: "Marketplace / Commerce",
+    status: "completed",
     url: "https://e-com-ten-lime.vercel.app/",
     slug: "/work/ecommerce",
     tier: 2,
@@ -193,8 +436,28 @@ export const projects = [
     strategy: "Focused on high-density visual grids, immediate visual feedback on cart operations, and streamlined checkout sequences.",
     ux: "Sticky category scrollbar, quick quantity stepper (+/-), sub-second search filter, and clear delivery timeline estimation.",
     visualDirection: "Clean, vibrant product presentation with crisp badges for discounts and delivery speed.",
+    palette: [
+      { name: "Fresh Lime", hex: "#16A34A" },
+      { name: "Clean Canvas", hex: "#F9FAFB" },
+      { name: "Ink Slate", hex: "#18181B" },
+      { name: "Promo Amber", hex: "#F59E0B" }
+    ],
     keyScreens: [
       "/images/projects/ecommerce/ecommerce-desktop.webp"
+    ],
+    screens: [
+      {
+        src: "/images/projects/ecommerce/ecommerce-desktop.webp",
+        label: "Marketplace Interface",
+        mode: "desktop",
+        caption: "High-density quick-commerce grid with instant quantity steppers, discount badges, and responsive search."
+      }
+    ],
+    interactiveHighlights: [
+      "Sticky Category Navigation",
+      "Instant +/- Quantity Steppers",
+      "Zero-Lag Client-Side Search",
+      "Clear Delivery Timeline Badges"
     ],
     responsiveExperience: "Engineered specifically for single-handed mobile thumb interactions.",
     decisions: "Built using React state management and CSS Modules for zero runtime style overhead and instant page responsiveness.",
@@ -205,6 +468,7 @@ export const projects = [
     id: "devaksa",
     title: "Devaksa",
     category: "Corporate / Business",
+    status: "completed",
     url: "https://devaksa.org/",
     slug: "/work/devaksa",
     tier: 1,
@@ -226,8 +490,28 @@ export const projects = [
     strategy: "Focused on clean grid layouts, strong typographic hierarchy, and prominent proof points. Clear service breakdown and frictionless contact paths.",
     ux: "Streamlined navigation, clear value proposition above the fold, and instant inquiry triggers.",
     visualDirection: "Minimalist luxury aesthetic with deep dark accents, crisp white space, and subtle micro-interactions.",
+    palette: [
+      { name: "Obsidian Ink", hex: "#0A0A0A" },
+      { name: "Pure Paper", hex: "#FFFFFF" },
+      { name: "Slate Muted", hex: "#64748B" },
+      { name: "Accent Royal", hex: "#2563EB" }
+    ],
     keyScreens: [
       "/images/projects/devaksa/devaksa.png"
+    ],
+    screens: [
+      {
+        src: "/images/projects/devaksa/devaksa.png",
+        label: "Corporate Homepage",
+        mode: "desktop",
+        caption: "Authoritative corporate overview designed for enterprise clarity, credibility, and partner inquiries."
+      }
+    ],
+    interactiveHighlights: [
+      "Strong Typographic Hierarchy",
+      "Direct Partner Inquiry Flows",
+      "Verified Client Testimonial Proof",
+      "Fast Next.js Static Delivery"
     ],
     responsiveExperience: "Optimized for mobile and desktop, ensuring lightning-fast load times even on mobile connections.",
     decisions: "Avoided bloated third-party CMS platforms in favor of modern Next.js for security, speed, and 100% asset control.",
