@@ -64,6 +64,13 @@ const DESKTOP_SLIDES = [
 
 const MOBILE_SLIDES = [
   {
+    id: 'tiles-shop-mobile',
+    title: 'Tiles Shop',
+    slug: '/work/tiles-shop',
+    src: '/images/projects/tiles-shop/tiles-shop-mobile.jpg',
+    alt: 'Kajaria Display Centre tiles showroom mobile preview',
+  },
+  {
     id: 'interior-mobile',
     title: 'Interior Design',
     slug: '/work/interior-design',

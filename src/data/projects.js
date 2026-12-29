@@ -452,7 +452,8 @@ export const projects = [
       { name: "Showroom White", hex: "#F7F5F2" }
     ],
     keyScreens: [
-      "/images/projects/tiles-shop/tiles-shop-desktop.webp"
+      "/images/projects/tiles-shop/tiles-shop-desktop.webp",
+      "/images/projects/tiles-shop/tiles-shop-mobile.jpg"
     ],
     screens: [
       {
@@ -460,6 +461,12 @@ export const projects = [
         label: "Digital Showroom",
         mode: "desktop",
         caption: "Product-led catalog showcasing marble finishes, dimensions, and direct WhatsApp price inquiries."
+      },
+      {
+        src: "/images/projects/tiles-shop/tiles-shop-mobile.jpg",
+        label: "Mobile View",
+        mode: "mobile",
+        caption: "Mobile-first Kajaria Display Centre Chitrakoot storefront with Hindi/English clarity, Collection browsing, WhatsApp enquiry, and sticky Call Now bar."
       }
     ],
     interactiveHighlights: [
