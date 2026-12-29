@@ -157,18 +157,18 @@
 
 /* --- Visual Content --- */
 .visualContent {
-  flex: 1.5;
+  flex: 1.55;
   width: 100%;
 }
 
-.imageLink {
+.frameLink {
   display: block;
   width: 100%;
-  aspect-ratio: 16/10;
-  overflow: hidden;
-  border-radius: 4px;
-  background-color: var(--border-color);
-  position: relative;
+  text-decoration: none;
+}
+
+.frameLink:hover {
+  opacity: 1;
 }
 
 .imagePlaceholder {

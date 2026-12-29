@@ -480,7 +480,7 @@
   display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 196 / 100;
   background: #F4EFE7;
   cursor: zoom-in;
 }
@@ -514,7 +514,7 @@
   display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 9/17;
+  aspect-ratio: 315 / 682;
   background: #FFFFFF;
   cursor: zoom-in;
 }
@@ -658,7 +658,7 @@
 .thumbImage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 196 / 100;
   border-radius: 6px;
   overflow: hidden;
   background: #EAEAE6;

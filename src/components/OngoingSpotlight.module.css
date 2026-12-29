@@ -417,7 +417,7 @@
 .imageStage {
   position: relative;
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 196 / 100;
   background: #F4EFE7;
   overflow: hidden;
 }

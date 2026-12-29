@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { projects } from '@/data/projects';
 import OngoingSpotlight from '@/components/OngoingSpotlight';
+import ProjectPreviewFrame from '@/components/ProjectPreviewFrame';
 import { LayersIcon, WhatsAppIcon } from '@/components/Icons';
 import styles from './page.module.css';
 
@@ -172,25 +172,14 @@ export default function WorkPage() {
                 )}
                 
                 <div className={styles.visualWrapper}>
-                  <Link href={project.slug} className={styles.imageLink} aria-label={`View case study for ${project.title}`}>
-                    <div className={styles.imagePlaceholder}>
-                      {currentScreen?.src ? (
-                        <Image 
-                          src={currentScreen.src} 
-                          alt={`${project.title} — ${currentScreen.label}`}
-                          fill
-                          style={{
-                            objectFit: currentScreen.mode === 'mobile' ? 'contain' : 'cover',
-                            objectPosition: 'center top',
-                          }}
-                          sizes="(max-width: 1024px) 100vw, 90vw"
-                        />
-                      ) : (
-                        <span className={styles.placeholderText}>
-                          {project.title} Preview
-                        </span>
-                      )}
-                    </div>
+                  <Link href={project.slug} className={styles.frameLink} aria-label={`View case study for ${project.title}`}>
+                    <ProjectPreviewFrame
+                      project={project}
+                      src={currentScreen?.src || project.coverImage}
+                      alt={`${project.title} — ${currentScreen?.label || 'Preview'}`}
+                      mode={currentScreen?.mode || 'desktop'}
+                      sizes="(max-width: 1024px) 100vw, 88vw"
+                    />
                   </Link>
                 </div>
                 

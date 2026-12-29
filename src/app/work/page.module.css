@@ -338,15 +338,14 @@
   width: 100%;
 }
 
-.imageLink {
+.frameLink {
   display: block;
   width: 100%;
-  aspect-ratio: 16/9;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  background-color: #EAEAEA;
-  position: relative;
+  text-decoration: none;
+}
+
+.frameLink:hover {
+  opacity: 1;
 }
 
 .imagePlaceholder {

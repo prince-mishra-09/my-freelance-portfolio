@@ -170,8 +170,8 @@ export const projects = [
     subtitle: "Fine Dining · Grill & Delivery",
     category: "Hospitality / Fine Dining",
     status: "completed",
-    liveStatus: "Preview on Request",
-    url: null,
+    liveStatus: "Live",
+    url: "https://restaurant-rose-nine.vercel.app/",
     slug: "/work/gourmet-noir",
     tier: 1,
     description: "A moody, appetite-first restaurant and dining website engineered to drive table reservations, direct orders, and limited-time evening offers.",
@@ -184,8 +184,8 @@ export const projects = [
     metadata: {
       industry: "Hospitality & Fine Dining",
       scope: "Restaurant Web Design, Conversion UX & Visual Direction",
-      website: "Link shared on request",
-      year: "2026"
+      website: "restaurant-rose-nine.vercel.app",
+      year: "2026 · Live"
     },
     businessContext: "Fine-dining restaurants and gourmet kitchens lose margins when diners rely solely on third-party delivery apps. Gourmet Noir was crafted to give the brand its own appetizing digital flagship that invites both table bookings and direct orders.",
     challenge: "Balancing moody, candlelit restaurant ambiance with sharp conversion mechanics — making guests crave the food visually while keeping booking, ordering, and specials effortlessly legible.",
@@ -220,8 +220,8 @@ export const projects = [
     ],
     responsiveExperience: "Designed to preserve rich dark contrast, crisp button legibility, and appetizing photography framing on both widescreen desktops and mobile phones.",
     decisions: "Used warm ember orange strictly for high-intent interactive accents (Book a Table, Order Now, countdown digits, dish badges) so the food photography remains the undisputed centerpiece.",
-    outcome: "A high-impact hospitality showcase designed to turn hungry browsers into booked tables and direct orders. Reach out on WhatsApp for the live walkthrough link.",
-    technology: ["React", "Modern CSS", "Reservation & Order UI", "Interactive Carousel"]
+    outcome: "Now live at restaurant-rose-nine.vercel.app — a high-impact hospitality showcase designed to turn hungry browsers into booked tables and direct orders.",
+    technology: ["Next.js", "React", "Modern CSS", "Vercel"]
   },
   {
     id: "taxpex",

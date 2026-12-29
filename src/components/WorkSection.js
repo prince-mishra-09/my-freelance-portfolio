@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import Section from './Section';
 import OngoingSpotlight from './OngoingSpotlight';
+import ProjectPreviewFrame from './ProjectPreviewFrame';
 import { projects } from '@/data/projects';
 import { WhatsAppIcon } from './Icons';
 import styles from './WorkSection.module.css';
@@ -66,18 +66,12 @@ export default function WorkSection() {
               </div>
 
               <div className={styles.visualContent}>
-                <Link href={project.slug} className={styles.imageLink} aria-label={`View case study for ${project.title}`}>
-                  <div className={styles.imagePlaceholder}>
-                    {project.coverImage && (
-                      <Image 
-                        src={project.coverImage} 
-                        alt={`${project.title} website preview`}
-                        fill
-                        style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                      />
-                    )}
-                  </div>
+                <Link href={project.slug} className={styles.frameLink} aria-label={`View case study for ${project.title}`}>
+                  <ProjectPreviewFrame
+                    project={project}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    compact
+                  />
                 </Link>
               </div>
 
