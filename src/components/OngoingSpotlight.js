@@ -48,7 +48,7 @@ export default function OngoingSpotlight({ project }) {
             rel="noopener noreferrer"
             className={styles.liveMetaLink}
           >
-            <span>{project.metadata?.website || 'Visit Live Site'} &#8599;</span>
+            <span>Open Live Project &#8599;</span>
           </a>
         ) : (
           <span className={styles.comingSoonMeta}>
@@ -169,7 +169,7 @@ export default function OngoingSpotlight({ project }) {
                   <span className={styles.dotGreen}></span>
                 </div>
                 <div className={styles.browserUrl}>
-                  <span>{project.url ? (project.metadata?.website || `${project.id}.live`) : `${project.id}.preview`}</span>
+                  <span>{project.title}</span>
                   <span className={isOngoing ? styles.urlBadgeDev : styles.urlBadge}>
                     {isOngoing ? 'In Dev' : 'Live'}
                   </span>

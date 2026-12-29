@@ -1,6 +1,5 @@
-import Link from 'next/link';
-import Image from 'next/image';
 import Button from './Button';
+import HeroShowcase from './HeroShowcase';
 import { WhatsAppIcon, CheckIcon } from './Icons';
 import styles from './Hero.module.css';
 
@@ -23,7 +22,7 @@ export default function Hero() {
           </h1>
           
           <p className={styles.description}>
-            I design and develop custom, fast, high-trust websites for clinics, professional firms, showrooms, and growing businesses across India — engineered to build instant credibility and generate genuine customer enquiries.
+            I design and develop custom, fast, high-trust websites for clinics, restaurants, professional firms, showrooms, and modern brands across India — engineered to build instant credibility and generate genuine customer enquiries.
           </p>
           
           <div className={styles.ctaGroup}>
@@ -68,47 +67,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Visual Showcase */}
-        <div className={styles.visuals}>
-          <div className={styles.visualWrapper}>
-            
-            {/* Desktop Mockup */}
-            <div className={styles.desktopFrame}>
-              <div className={styles.browserHeader}>
-                <span className={styles.dotRed}></span>
-                <span className={styles.dotYellow}></span>
-                <span className={styles.dotGreen}></span>
-                <span className={styles.browserUrl}>xwaked.com/work/taxpex</span>
-              </div>
-              <div className={styles.frameContent}>
-                <Image 
-                  src="/images/projects/taxpex/taxpex-desktop.webp" 
-                  alt="Taxpex desktop business website preview designed by Xwaked" 
-                  fill
-                  style={{ objectFit: 'cover', objectPosition: 'top' }}
-                  priority 
-                  sizes="(max-width: 768px) 100vw, 600px"
-                />
-              </div>
-            </div>
-
-            {/* Mobile Mockup (overlapping) */}
-            <div className={styles.mobileFrame}>
-              <div className={styles.mobileNotch}></div>
-              <div className={styles.frameContent}>
-                <Image 
-                  src="/images/projects/interior/interior-design-mobile.webp" 
-                  alt="Interior Design mobile website preview designed by Xwaked" 
-                  fill
-                  style={{ objectFit: 'cover', objectPosition: 'top' }}
-                  priority 
-                  sizes="200px"
-                />
-              </div>
-            </div>
-
-          </div>
-        </div>
+        {/* Right Column: Auto-Rotating Interactive Visual Showcase */}
+        <HeroShowcase />
       </div>
     </section>
   );

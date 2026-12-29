@@ -91,7 +91,7 @@ export const projects = [
         title: "Deployment & Live Launch",
         status: "completed",
         percent: 100,
-        detail: "Deployed live to modern-3d-clothing.vercel.app with responsive polish and smooth interactive product flows."
+        detail: "Deployed live with responsive polish and smooth interactive product flows."
       }
     ],
     interactiveHighlights: [
@@ -103,7 +103,7 @@ export const projects = [
     ],
     responsiveExperience: "Engineered with responsive layout scaling, touch-friendly controls for the wardrobe rack, and lightweight GLB presentation so shoppers can browse smoothly across desktop and mobile.",
     decisions: "Chose warm neutral studio backdrops and soft contact shadows inside the 3D stage so linen textures, folds, and garment proportions stay the clear hero rather than flashy neon lighting.",
-    outcome: "Now live at modern-3d-clothing.vercel.app — a flagship demonstration of how interactive 3D product storytelling can elevate modern Indian fashion and D2C storefronts.",
+    outcome: "Now live — a flagship demonstration of how interactive 3D product storytelling can elevate modern Indian fashion and D2C storefronts.",
     technology: ["Next.js", "React", "Interactive 3D / GLB", "AI Stylist UI", "Vercel"]
   },
   {
@@ -161,7 +161,7 @@ export const projects = [
     ],
     responsiveExperience: "Built with clean spacing and clear thumb-friendly CTA buttons so busy parents searching on their phones can call, WhatsApp, or book in seconds.",
     decisions: "Combined royal blue with soft teal highlights inside the serif headline to balance medical professionalism with a friendly, reassuring tone appropriate for children and parents.",
-    outcome: "Live at dentist09.onrender.com — delivering a welcoming, credible clinic presence designed around parent reassurance and frictionless appointment inquiries.",
+    outcome: "Live now — delivering a welcoming, credible clinic presence designed around parent reassurance and frictionless appointment inquiries.",
     technology: ["React", "Modern CSS", "WhatsApp Integration", "Render"]
   },
   {
@@ -220,7 +220,7 @@ export const projects = [
     ],
     responsiveExperience: "Designed to preserve rich dark contrast, crisp button legibility, and appetizing photography framing on both widescreen desktops and mobile phones.",
     decisions: "Used warm ember orange strictly for high-intent interactive accents (Book a Table, Order Now, countdown digits, dish badges) so the food photography remains the undisputed centerpiece.",
-    outcome: "Now live at restaurant-rose-nine.vercel.app — a high-impact hospitality showcase designed to turn hungry browsers into booked tables and direct orders.",
+    outcome: "Now live — a high-impact hospitality showcase designed to turn hungry browsers into booked tables and direct orders.",
     technology: ["Next.js", "React", "Modern CSS", "Vercel"]
   },
   {

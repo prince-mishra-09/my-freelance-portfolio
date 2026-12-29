@@ -29,9 +29,9 @@ export default function ProjectPreviewFrame({
   const isOngoing = project.status === 'ongoing';
   const backdrop = BACKDROP_MAP[project.id] || 'linear-gradient(145deg, #F1F1EE 0%, #E6E6E1 100%)';
 
-  const urlLabel = project.url
-    ? (project.metadata?.website || project.url.replace(/^https?:\/\//, '').replace(/\/$/, ''))
-    : `${project.id}.preview`;
+  const headerTitle = project.subtitle
+    ? `${project.title} · ${project.subtitle}`
+    : `${project.title} · ${project.category}`;
 
   return (
     <div
@@ -64,7 +64,7 @@ export default function ProjectPreviewFrame({
             </div>
 
             <div className={`${styles.urlBar} ${isDarkBackdrop ? styles.urlBarDark : ''}`}>
-              <span className={styles.urlText}>{urlLabel}</span>
+              <span className={styles.urlText}>{headerTitle}</span>
             </div>
 
             <span

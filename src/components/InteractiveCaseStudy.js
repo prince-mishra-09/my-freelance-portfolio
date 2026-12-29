@@ -233,7 +233,7 @@ export default function InteractiveCaseStudy({ project, nextProject }) {
                   <span className={styles.metaValue}>
                     {project.url ? (
                       <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.metaLink}>
-                        {project.metadata.website} &#8599;
+                        Open Live Site &#8599;
                       </a>
                     ) : (
                       <span className={styles.metaComingSoon}>
@@ -345,7 +345,7 @@ export default function InteractiveCaseStudy({ project, nextProject }) {
                         <span className={styles.dotGreen}></span>
                       </div>
                       <span className={styles.browserUrl}>
-                        {project.url ? project.metadata?.website || project.url : `${project.id}.preview · Coming Soon`}
+                        {project.title} · {activeScreen?.label || 'Live View'}
                       </span>
                       <span className={styles.browserHint}>Click image to zoom</span>
                     </div>
