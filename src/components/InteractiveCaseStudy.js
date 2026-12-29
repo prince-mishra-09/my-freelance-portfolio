@@ -58,6 +58,7 @@ export default function InteractiveCaseStudy({ project, nextProject }) {
     project.buildProgress?.find(p => p.status === 'in_progress')?.phase || project.buildProgress?.[0]?.phase || null
   );
   const [copiedHex, setCopiedHex] = useState('');
+  const [copiedLink, setCopiedLink] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   // Interactive preview controls for Atelier Kora
@@ -121,6 +122,18 @@ export default function InteractiveCaseStudy({ project, nextProject }) {
     }
   };
 
+  const handleCopyPageLink = async () => {
+    try {
+      const shareUrl = window.location.href;
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 1800);
+    } catch {
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 1800);
+    }
+  };
+
   const showSection = (id) => activeTab === 'all' || activeTab === id;
 
   return (
@@ -130,12 +143,23 @@ export default function InteractiveCaseStudy({ project, nextProject }) {
         <Link href="/work" className={styles.backLink}>
           &larr; Back to all work
         </Link>
-        {isOngoing && (
-          <span className={styles.ongoingTopPill}>
-            <span className={styles.liveDot} aria-hidden="true"></span>
-            <span>Ongoing Build · {project.overallProgress ?? 74}% Complete</span>
-          </span>
-        )}
+        <div className={styles.breadcrumbRight}>
+          {isOngoing && (
+            <span className={styles.ongoingTopPill}>
+              <span className={styles.liveDot} aria-hidden="true"></span>
+              <span>Ongoing Build · {project.overallProgress ?? 74}% Complete</span>
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={handleCopyPageLink}
+            className={styles.shareBtn}
+            aria-label={`Copy link to ${project.title} case study`}
+          >
+            {copiedLink ? <CheckIcon size={14} className={styles.checkGreen} /> : <CopyIcon size={14} />}
+            <span>{copiedLink ? 'Link Copied' : 'Share Case Study'}</span>
+          </button>
+        </div>
       </div>
 
       {/* 1. Hero Header */}
@@ -166,22 +190,30 @@ export default function InteractiveCaseStudy({ project, nextProject }) {
                 ) : (
                   <span className={styles.comingSoonHeroBtn}>
                     <ClockIcon size={15} />
-                    <span>Live Link · Coming Soon</span>
+                    <span>{isOngoing ? 'Live Link · Coming Soon' : (project.liveStatus || 'Preview on Request')}</span>
                   </span>
                 )}
 
                 <a
                   href={`https://api.whatsapp.com/send?phone=919889338352&text=${encodeURIComponent(
                     isOngoing
-                      ? `Hi Prince, I saw the ongoing ${project.title} 3D project on xwaked.com and would love an early walkthrough!`
-                      : `Hi Prince, I liked the ${project.title} case study on xwaked.com and want to discuss a similar website.`
+                      ? `Hi Prince, I saw the ongoing ${project.title} project on xwaked.com and would love an early walkthrough!`
+                      : project.url
+                        ? `Hi Prince, I liked the ${project.title} case study on xwaked.com and want to discuss a similar website.`
+                        : `Hi Prince, I liked the ${project.title} showcase on xwaked.com — could you share the live demo link?`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.whatsAppBtn}
                 >
                   <WhatsAppIcon size={17} />
-                  <span>{isOngoing ? 'Request Early Preview' : 'Build Something Similar'}</span>
+                  <span>
+                    {isOngoing
+                      ? 'Request Early Preview'
+                      : project.url
+                        ? 'Build Something Similar'
+                        : 'Request Live Demo'}
+                  </span>
                 </a>
               </div>
             </div>
@@ -204,7 +236,9 @@ export default function InteractiveCaseStudy({ project, nextProject }) {
                         {project.metadata.website} &#8599;
                       </a>
                     ) : (
-                      <span className={styles.metaComingSoon}>Coming Soon</span>
+                      <span className={styles.metaComingSoon}>
+                        {isOngoing ? 'Coming Soon' : (project.liveStatus || 'On Request')}
+                      </span>
                     )}
                   </span>
                 </div>
@@ -417,28 +451,34 @@ export default function InteractiveCaseStudy({ project, nextProject }) {
         </div>
       </section>
 
-      {/* 3. Interactive Ongoing Build Roadmap (only on ongoing projects) */}
-      {isOngoing && project.buildProgress?.length > 0 && (
+      {/* 3. Interactive Build Roadmap (ongoing tracker or shipped breakdown) */}
+      {project.buildProgress?.length > 0 && (
         <section className={styles.progressSection}>
           <div className={`container ${styles.progressContainer}`}>
             <div className={styles.progressHeader}>
               <div>
-                <span className={styles.sectionEyebrow}>Live Build Tracker</span>
-                <h2 className={styles.blockHeading}>What&apos;s being built right now</h2>
+                <span className={styles.sectionEyebrow}>
+                  {isOngoing ? 'Live Build Tracker' : 'Shipped Build Breakdown'}
+                </span>
+                <h2 className={styles.blockHeading}>
+                  {isOngoing ? "What's being built right now" : 'How this project came together'}
+                </h2>
                 <p className={styles.blockSub}>
-                  Click any phase below to see the exact status of this ongoing 3D website build.
+                  {isOngoing
+                    ? 'Click any phase below to see the exact status of this ongoing website build.'
+                    : 'Click any phase below to explore the milestones shipped for the live launch.'}
                 </p>
               </div>
               <div className={styles.overallCircle}>
-                <span className={styles.overallNumber}>{project.overallProgress ?? 74}%</span>
-                <span className={styles.overallLabel}>Complete</span>
+                <span className={styles.overallNumber}>{project.overallProgress ?? 100}%</span>
+                <span className={styles.overallLabel}>{isOngoing ? 'Complete' : 'Shipped'}</span>
               </div>
             </div>
 
             <div className={styles.overallTrack}>
               <div
                 className={styles.overallFill}
-                style={{ width: `${project.overallProgress ?? 74}%` }}
+                style={{ width: `${project.overallProgress ?? 100}%` }}
               />
             </div>
 
@@ -688,10 +728,14 @@ export default function InteractiveCaseStudy({ project, nextProject }) {
                         <div className={styles.comingSoonCard}>
                           <div className={styles.comingSoonTitle}>
                             <ClockIcon size={16} />
-                            <span>Coming Soon — Ongoing Build</span>
+                            <span>
+                              {isOngoing ? 'Coming Soon — Ongoing Build' : 'Live Demo Available on Request'}
+                            </span>
                           </div>
                           <p>
-                            This 3D interactive website is actively being developed. Live link will be enabled as soon as optimization and launch QA are finished.
+                            {isOngoing
+                              ? 'This project is actively being developed. The live link will be published here once optimization and launch QA are finished.'
+                              : 'Reach out directly on WhatsApp and I will share the live walkthrough link for this website right away.'}
                           </p>
                         </div>
                       )}

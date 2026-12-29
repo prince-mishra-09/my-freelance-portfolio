@@ -5,26 +5,41 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { projects } from '@/data/projects';
 import OngoingSpotlight from '@/components/OngoingSpotlight';
-import { ClockIcon, LayersIcon } from '@/components/Icons';
+import { LayersIcon, WhatsAppIcon } from '@/components/Icons';
 import styles from './page.module.css';
 
-const filters = ["All", "Ongoing", "Professional", "Healthcare", "Retail", "Premium", "E-commerce"];
-
 export default function WorkPage() {
+  const ongoingProjects = projects.filter(p => p.status === 'ongoing');
+  const featuredProject = projects.find(p => p.featured || p.status === 'ongoing');
+  const restProjects = projects.filter(p => p.id !== featuredProject?.id);
+
+  const filters = [
+    "All",
+    ...(ongoingProjects.length > 0 ? ["Ongoing"] : []),
+    "3D / Interactive",
+    "Healthcare",
+    "Hospitality",
+    "Professional",
+    "Retail",
+    "Premium",
+    "E-commerce",
+  ];
+
   const [activeFilter, setActiveFilter] = useState("All");
   const [activeScreens, setActiveScreens] = useState({});
 
-  const ongoingProjects = projects.filter(p => p.status === 'ongoing');
-  const completedProjects = projects.filter(p => p.status !== 'ongoing');
+  const showSpotlight = Boolean(
+    featuredProject &&
+    (activeFilter === "All" ||
+      (activeFilter === "Ongoing" && featuredProject.status === 'ongoing') ||
+      featuredProject.filterTag === activeFilter)
+  );
 
-  const showSpotlight = activeFilter === "All" || activeFilter === "Ongoing";
-
-  const filteredCompleted = activeFilter === "Ongoing"
-    ? []
-    : completedProjects.filter(project => {
-        if (activeFilter === "All") return true;
-        return project.filterTag === activeFilter;
-      });
+  const filteredRest = restProjects.filter(project => {
+    if (activeFilter === "All") return true;
+    if (activeFilter === "Ongoing") return project.status === 'ongoing';
+    return project.filterTag === activeFilter;
+  });
 
   const handleScreenSelect = (projectId, idx) => {
     setActiveScreens(prev => ({ ...prev, [projectId]: idx }));
@@ -36,10 +51,10 @@ export default function WorkPage() {
       {/* Page Header */}
       <header className={styles.pageHeader}>
         <div className={`container ${styles.headerContainer}`}>
-          <span className={styles.eyebrow}>Portfolio &amp; Case Studies</span>
+          <span className={styles.eyebrow}>Portfolio &amp; Case Studies · {projects.length} Projects</span>
           <h1 className={styles.title}>Selected work</h1>
           <p className={styles.subtitle}>
-            Explore active builds currently in progress alongside live websites shipped for clinics, firms, showrooms, and modern brands. Click any project for an interactive case study walkthrough.
+            Explore interactive 3D storefronts, pediatric dental &amp; hospital sites, fine-dining experiences, accounting firms, interiors, and retail catalogs. Click any project for an interactive walkthrough.
           </p>
         </div>
       </header>
@@ -54,7 +69,7 @@ export default function WorkPage() {
                 ? projects.length
                 : filter === "Ongoing"
                   ? ongoingProjects.length
-                  : completedProjects.filter(p => p.filterTag === filter).length;
+                  : projects.filter(p => p.filterTag === filter).length;
 
               return (
                 <li key={filter}>
@@ -78,20 +93,20 @@ export default function WorkPage() {
       <section className={styles.projectsGrid}>
         <div className={`container ${styles.gridContainer}`}>
 
-          {/* Ongoing Project Spotlight at the top */}
-          {showSpotlight && ongoingProjects.map(project => (
-            <OngoingSpotlight key={project.id} project={project} />
-          ))}
+          {/* Featured / Ongoing Project Spotlight at the top */}
+          {showSpotlight && featuredProject && (
+            <OngoingSpotlight project={featuredProject} />
+          )}
 
-          {/* Completed Projects Section Heading when showing All */}
-          {activeFilter === "All" && filteredCompleted.length > 0 && (
+          {/* Section Heading when showing All */}
+          {activeFilter === "All" && filteredRest.length > 0 && (
             <div className={styles.sectionDivider}>
-              <h2 className={styles.dividerTitle}>Live &amp; Shipped Projects</h2>
-              <span className={styles.dividerCount}>{filteredCompleted.length} Completed</span>
+              <h2 className={styles.dividerTitle}>More Selected Projects</h2>
+              <span className={styles.dividerCount}>{filteredRest.length} Case Studies</span>
             </div>
           )}
 
-          {filteredCompleted.map((project) => {
+          {filteredRest.map((project) => {
             const screens = project.screens?.length
               ? project.screens
               : project.coverImage
@@ -127,10 +142,15 @@ export default function WorkPage() {
                         Visit Live Website <span className={styles.arrowUp}>&#8599;</span>
                       </a>
                     ) : (
-                      <span className={styles.comingSoonTag}>
-                        <ClockIcon size={14} />
-                        <span>Coming Soon</span>
-                      </span>
+                      <a
+                        href={`https://api.whatsapp.com/send?phone=919889338352&text=${encodeURIComponent(`Hi Prince, please share the live demo link for the ${project.title} website!`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.comingSoonTag}
+                      >
+                        <WhatsAppIcon size={14} />
+                        <span>Request Live Link</span>
+                      </a>
                     )}
                   </div>
                 </div>
@@ -178,7 +198,7 @@ export default function WorkPage() {
             );
           })}
 
-          {!showSpotlight && filteredCompleted.length === 0 && (
+          {!showSpotlight && filteredRest.length === 0 && (
             <div className={styles.emptyState}>
               <p>No projects found for this category.</p>
               <button onClick={() => setActiveFilter("All")} className="btn-secondary">

@@ -4,18 +4,18 @@ export const projects = [
     title: "Atelier Kora",
     subtitle: "Quiet Form · Modern Craft",
     category: "3D Interactive Fashion & Wardrobe",
-    status: "ongoing",
-    statusLabel: "Ongoing Project",
-    liveStatus: "Coming Soon",
-    url: null,
+    status: "completed",
+    statusLabel: "Featured Live Build",
+    liveStatus: "Live",
+    url: "https://modern-3d-clothing.vercel.app/",
     slug: "/work/atelier-kora",
     tier: 1,
     featured: true,
-    overallProgress: 74,
+    overallProgress: 100,
     description: "An interactive 3D clothing and virtual wardrobe storefront where shoppers browse garments on a drifting hanging line and inspect pieces inside a real-time 3D viewer.",
     coverImage: "/images/projects/atelier-kora/atelier-kora-wardrobe.jpg",
     secondaryImage: "/images/projects/atelier-kora/atelier-kora-3d-product.jpg",
-    filterTag: "Ongoing",
+    filterTag: "3D / Interactive",
     tags: ["3D GLB Viewer", "Interactive Wardrobe", "AI Stylist", "Modern Fashion"],
 
     /* Case Study Extended Schema */
@@ -23,10 +23,10 @@ export const projects = [
     metadata: {
       industry: "Fashion & 3D E-commerce",
       scope: "3D Interactive UI, Product Experience & Frontend Engineering",
-      website: "Coming Soon (In Development)",
-      year: "2026 · Ongoing"
+      website: "modern-3d-clothing.vercel.app",
+      year: "2026 · Live"
     },
-    businessContext: "Standard apparel websites reduce thoughtfully crafted garments to flat grid thumbnails. Atelier Kora is currently being built to bring the calm, physical feeling of browsing a boutique rack into the browser — pairing warm minimalist editorial design with interactive 3D product inspection.",
+    businessContext: "Standard apparel websites reduce thoughtfully crafted garments to flat grid thumbnails. Atelier Kora was built to bring the calm, physical feeling of browsing a boutique rack into the browser — pairing warm minimalist editorial design with interactive 3D product inspection.",
     challenge: "Making real-time 3D garment models (GLB) and a smoothly drifting wardrobe line feel effortless, lightweight, and fast — without overwhelming shoppers or losing the clarity needed to pick colour, size, and check out.",
     objective: "Design and engineer a modern clothing experience where visitors can drift across hanging pieces by category, inspect any garment in 3D from Front, Side, Back, and Detail angles, and ask an integrated AI Stylist for outfit guidance.",
     strategy: "Instead of a cluttered megastore grid, we introduced a serene virtual clothes line featuring wooden hangers, category filter pills (Shirts, T-Shirts, Dresses, Jackets, Hoodies, Traditional), and hover-to-pause drift controls that naturally encourage exploration.",
@@ -75,23 +75,23 @@ export const projects = [
       {
         phase: "03",
         title: "3D GLB Garment Viewer & Camera Controls",
-        status: "in_progress",
-        percent: 80,
-        detail: "Integrating optimized GLB clothing models with Front / Side / Back / Detail camera switching, auto-rotate play toggle, reset view, and fullscreen expand."
+        status: "completed",
+        percent: 100,
+        detail: "Integrated optimized GLB clothing models with Front / Side / Back / Detail camera switching, auto-rotate play toggle, reset view, and fullscreen expand."
       },
       {
         phase: "04",
         title: "AI Stylist & Smart Sizing Guide",
-        status: "in_progress",
-        percent: 65,
-        detail: "Connecting the floating 'Ask Your AI Stylist' drawer to help shoppers pair outfits, compare fabrics, and pick the right oversized or relaxed fit."
+        status: "completed",
+        percent: 100,
+        detail: "Launched the floating 'Ask Your AI Stylist' drawer alongside colour swatches, size selection (XS–XL), and stock indicators."
       },
       {
         phase: "05",
-        title: "Checkout Flow, Mobile QA & Launch",
-        status: "upcoming",
-        percent: 25,
-        detail: "Finalizing cart/checkout experience, 3D model compression for smooth mobile performance, and preparing the live domain deployment."
+        title: "Deployment & Live Launch",
+        status: "completed",
+        percent: 100,
+        detail: "Deployed live to modern-3d-clothing.vercel.app with responsive polish and smooth interactive product flows."
       }
     ],
     interactiveHighlights: [
@@ -101,10 +101,127 @@ export const projects = [
       "Live Colour Swatch & Size Selection",
       "Floating AI Stylist Companion"
     ],
-    responsiveExperience: "Ongoing optimization is focused on smooth touch-drag gestures for the wardrobe rack and lightweight GLB asset streaming so 3D previews load cleanly on mobile devices.",
+    responsiveExperience: "Engineered with responsive layout scaling, touch-friendly controls for the wardrobe rack, and lightweight GLB presentation so shoppers can browse smoothly across desktop and mobile.",
     decisions: "Chose warm neutral studio backdrops and soft contact shadows inside the 3D stage so linen textures, folds, and garment proportions stay the clear hero rather than flashy neon lighting.",
-    outcome: "Currently in active development. A live preview link will be published here once 3D model optimization and checkout QA are complete — message directly on WhatsApp to request an early walkthrough.",
-    technology: ["Next.js", "React", "Interactive 3D / GLB", "AI Stylist UI", "CSS Modules"]
+    outcome: "Now live at modern-3d-clothing.vercel.app — a flagship demonstration of how interactive 3D product storytelling can elevate modern Indian fashion and D2C storefronts.",
+    technology: ["Next.js", "React", "Interactive 3D / GLB", "AI Stylist UI", "Vercel"]
+  },
+  {
+    id: "agrawal-dental",
+    title: "Agrawal Dental Care",
+    subtitle: "Gentle Pediatric & Family Dentistry",
+    category: "Healthcare / Dental Clinic",
+    status: "completed",
+    url: "https://dentist09.onrender.com/",
+    slug: "/work/agrawal-dental",
+    tier: 1,
+    description: "A calm, trust-first pediatric dental clinic website designed to reassure parents, highlight clinic credibility, and turn visitors into WhatsApp or appointment bookings.",
+    coverImage: "/images/projects/agrawal-dental/agrawal-dental-desktop.jpg",
+    filterTag: "Healthcare",
+    tags: ["Appointment Booking", "WhatsApp CTA", "Trust Badges", "Healthcare UX"],
+
+    /* Case Study Extended Schema */
+    positioning: "A reassuring, conversion-focused digital home for a pediatric dental clinic where anxious parents immediately feel safe booking an appointment.",
+    metadata: {
+      industry: "Healthcare & Pediatric Dentistry",
+      scope: "Clinic Web Design, Trust Architecture & Booking UX",
+      website: "dentist09.onrender.com",
+      year: "2026 · Live"
+    },
+    businessContext: "When parents in Indore search for a pediatric dentist for infants, children, or teens, trust and gentleness matter more than anything else. Agrawal Dental Care needed a website that immediately feels spotless, welcoming, and easy to contact.",
+    challenge: "Most local dental clinic websites feel dated, text-heavy, or intimidating — failing to reassure nervous parents or surface simple ways to call, WhatsApp, or schedule a visit.",
+    objective: "Build a crisp, approachable hero experience that communicates safety and clinical credibility within seconds, while putting Book Appointment and WhatsApp Now buttons front and center.",
+    strategy: "Paired warm, empathetic messaging ('Transform Your Child's Smile. Build Lasting Confidence.') with layered visual proof directly around the clinic photograph so parents notice experience, patient volume, and certification without scrolling.",
+    ux: "Top navigation stays clean (Home, Services, Results, Doctor, Reviews, Contact) with a clickable phone number (+91 99774 51132) and primary Book Appointment CTA. The hero pairs dual booking actions (Book Appointment + WhatsApp Now) with star-rated review cues and a floating chat assistant trigger.",
+    visualDirection: "Clean clinical white and airy sky tint accented by trustworthy royal blue and calming dental teal — pairing refined editorial serif display headlines with crisp, legible sans-serif body text.",
+    palette: [
+      { name: "Clinic White", hex: "#FFFFFF" },
+      { name: "Sky Surface", hex: "#F3F7FE" },
+      { name: "Royal Trust", hex: "#2563EB" },
+      { name: "Dental Teal", hex: "#10B981" },
+      { name: "Deep Navy", hex: "#0F172A" }
+    ],
+    keyScreens: [
+      "/images/projects/agrawal-dental/agrawal-dental-desktop.jpg"
+    ],
+    screens: [
+      {
+        src: "/images/projects/agrawal-dental/agrawal-dental-desktop.jpg",
+        label: "Clinic Homepage Hero",
+        mode: "desktop",
+        caption: "Empathetic pediatric dental hero with dual Book Appointment & WhatsApp Now CTAs, floating trust cards (15+ Years Experience, 5,000+ Happy Patients, ISO Certified Clinic), and rating summary."
+      }
+    ],
+    interactiveHighlights: [
+      "Dual Booking Path (Book Appointment + WhatsApp Now)",
+      "Direct Clickable Phone Number in Header",
+      "Layered Clinic Photo with Floating Trust Badges",
+      "Dedicated Sections for Results, Doctor & Reviews",
+      "Floating Instant Chat Widget"
+    ],
+    responsiveExperience: "Built with clean spacing and clear thumb-friendly CTA buttons so busy parents searching on their phones can call, WhatsApp, or book in seconds.",
+    decisions: "Combined royal blue with soft teal highlights inside the serif headline to balance medical professionalism with a friendly, reassuring tone appropriate for children and parents.",
+    outcome: "Live at dentist09.onrender.com — delivering a welcoming, credible clinic presence designed around parent reassurance and frictionless appointment inquiries.",
+    technology: ["React", "Modern CSS", "WhatsApp Integration", "Render"]
+  },
+  {
+    id: "gourmet-noir",
+    title: "Gourmet Noir",
+    subtitle: "Fine Dining · Grill & Delivery",
+    category: "Hospitality / Fine Dining",
+    status: "completed",
+    liveStatus: "Preview on Request",
+    url: null,
+    slug: "/work/gourmet-noir",
+    tier: 1,
+    description: "A moody, appetite-first restaurant and dining website engineered to drive table reservations, direct orders, and limited-time evening offers.",
+    coverImage: "/images/projects/gourmet-noir/gourmet-noir-desktop.jpg",
+    filterTag: "Hospitality",
+    tags: ["Table Reservations", "Direct Ordering", "Special Countdown", "Concierge Chat"],
+
+    /* Case Study Extended Schema */
+    positioning: "An atmospheric culinary showcase combining dark editorial hospitality design with urgency-driven reservation and ordering flows.",
+    metadata: {
+      industry: "Hospitality & Fine Dining",
+      scope: "Restaurant Web Design, Conversion UX & Visual Direction",
+      website: "Link shared on request",
+      year: "2026"
+    },
+    businessContext: "Fine-dining restaurants and gourmet kitchens lose margins when diners rely solely on third-party delivery apps. Gourmet Noir was crafted to give the brand its own appetizing digital flagship that invites both table bookings and direct orders.",
+    challenge: "Balancing moody, candlelit restaurant ambiance with sharp conversion mechanics — making guests crave the food visually while keeping booking, ordering, and specials effortlessly legible.",
+    objective: "Create a dramatic first impression that pairs sizzling hero food photography with instant Table Reservation, Order Now, and concierge assistance paths.",
+    strategy: "Anchored the hero around punchy culinary copy ('Flame-Seared. Butter-Drenched. Unforgettable.'), clear dual CTAs, a live countdown strip for tonight's Chef's Tasting Menu special, and a carousel spotlighting the most-ordered dish.",
+    ux: "Minimal top navigation (Menu, Our Story, Experience, Book a Table) removes distraction. A subtle proof bar surfaces review cues, daily order activity, hygiene certification, chef credentials, and delivery radius, while a floating 'Gourmet Concierge' bubble invites quick reservation help.",
+    visualDirection: "Deep charcoal obsidian background illuminated by warm ember orange highlights, crisp cream serif typography, and rich cast-iron food photography that evokes evening dining warmth.",
+    palette: [
+      { name: "Obsidian Dark", hex: "#14110F" },
+      { name: "Espresso Card", hex: "#211C18" },
+      { name: "Ember Orange", hex: "#FF6B1A" },
+      { name: "Warm Cream", hex: "#F5EFE6" },
+      { name: "Amber Gold", hex: "#D97706" }
+    ],
+    keyScreens: [
+      "/images/projects/gourmet-noir/gourmet-noir-desktop.jpg"
+    ],
+    screens: [
+      {
+        src: "/images/projects/gourmet-noir/gourmet-noir-desktop.jpg",
+        label: "Restaurant Hero & Specials",
+        mode: "desktop",
+        caption: "Dark fine-dining hero featuring Most Ordered skillet carousel, Book Your Table & Order Now buttons, Tonight's Special countdown timer, trust strip, and Gourmet Concierge chat trigger."
+      }
+    ],
+    interactiveHighlights: [
+      "Dual Hospitality CTAs (Book Your Table + Order Now)",
+      "Tonight's Special Countdown Timer Strip",
+      "Most-Ordered Signature Dish Carousel",
+      "Floating Gourmet Concierge Reservation Bubble",
+      "Hygiene, Chef & Delivery Trust Strip"
+    ],
+    responsiveExperience: "Designed to preserve rich dark contrast, crisp button legibility, and appetizing photography framing on both widescreen desktops and mobile phones.",
+    decisions: "Used warm ember orange strictly for high-intent interactive accents (Book a Table, Order Now, countdown digits, dish badges) so the food photography remains the undisputed centerpiece.",
+    outcome: "A high-impact hospitality showcase designed to turn hungry browsers into booked tables and direct orders. Reach out on WhatsApp for the live walkthrough link.",
+    technology: ["React", "Modern CSS", "Reservation & Order UI", "Interactive Carousel"]
   },
   {
     id: "taxpex",
@@ -181,67 +298,6 @@ export const projects = [
     technology: ["Next.js", "CSS Modules", "Vercel"]
   },
   {
-    id: "jk-hospital",
-    title: "JK Hospital",
-    category: "Healthcare",
-    status: "completed",
-    url: "https://jkhospital-ckt.vercel.app/",
-    slug: "/work/jk-hospital",
-    tier: 1,
-    description: "A trust-focused digital experience for an orthopedic and specialty hospital.",
-    coverImage: "/images/projects/jk-hospital/jk-hospital-desktop.webp",
-    filterTag: "Healthcare",
-
-    /* Case Study Extended Schema */
-    positioning: "A compassionate, trust-centered digital experience designed for patient clarity, doctor credentials, and 1-tap appointments.",
-    metadata: {
-      industry: "Healthcare & Orthopedic Surgery",
-      scope: "Patient UX & Clinic Website Development",
-      website: "jkhospital-ckt.vercel.app",
-      year: "2024"
-    },
-    businessContext: "JK Hospital is a specialized medical facility providing orthopedic, trauma, and surgical care. Patients and their families visiting the website are frequently dealing with urgent healthcare decisions and need immediate assurance.",
-    challenge: "Hospital websites in India are often cluttered with medical jargon, slow loading speeds, and buried contact numbers, causing patient anxiety and high bounce rates.",
-    objective: "Create an empathetic, crystal-clear website that builds immediate patient trust, highlights specialist doctor credentials, and makes booking a consultation frictionless.",
-    strategy: "We centered the experience around patient intent: finding the right doctor, understanding treatment options, locating the hospital on Google Maps, and contacting the emergency or appointment desk in one tap.",
-    ux: "Implemented prominent appointment actions, clear specialty cards (Joint Replacement, Trauma Care, Arthroscopy), doctor profiles with qualification badges, and accessible operating hours.",
-    visualDirection: "Soothing clinical blues, clean whites, high legibility typefaces, and authentic department imagery to evoke hygiene and medical competence.",
-    palette: [
-      { name: "Clinical Blue", hex: "#0284C7" },
-      { name: "Deep Care", hex: "#0C4A6E" },
-      { name: "Pure White", hex: "#FFFFFF" },
-      { name: "Calm Tint", hex: "#F0F9FF" }
-    ],
-    keyScreens: [
-      "/images/projects/jk-hospital/jk-hospital-desktop.webp",
-      "/images/projects/jk-hospital/jk-hospital-mobile.webp"
-    ],
-    screens: [
-      {
-        src: "/images/projects/jk-hospital/jk-hospital-desktop.webp",
-        label: "Desktop View",
-        mode: "desktop",
-        caption: "Patient-first desktop layout with clear specialty overview, doctor credentials, and instant appointment calls to action."
-      },
-      {
-        src: "/images/projects/jk-hospital/jk-hospital-mobile.webp",
-        label: "Mobile View",
-        mode: "mobile",
-        caption: "Mobile-optimized emergency and appointment view tailored for families checking details on the go."
-      }
-    ],
-    interactiveHighlights: [
-      "1-Tap Phone & WhatsApp Appointment Paths",
-      "Clear Specialty & Treatment Cards",
-      "Doctor Credential Highlights",
-      "Mobile-First Emergency Accessibility"
-    ],
-    responsiveExperience: "100% mobile-first optimization so anxious patients or family members can open directions or call the hospital directly from any smartphone.",
-    decisions: "Prioritized direct phone and WhatsApp booking over complicated multi-step medical intake forms that frustrate Indian patients.",
-    outcome: "Drastically reduced patient confusion, elevated local search visibility, and streamlined phone and WhatsApp appointment inquiries.",
-    technology: ["Next.js", "React", "CSS Modules", "Vercel"]
-  },
-  {
     id: "interior-design",
     title: "Interior Design",
     category: "Interior / Architecture",
@@ -303,6 +359,67 @@ export const projects = [
     technology: ["Next.js", "React", "CSS Modules", "Vercel"]
   },
   {
+    id: "jk-hospital",
+    title: "JK Hospital",
+    category: "Healthcare",
+    status: "completed",
+    url: "https://jkhospital-ckt.vercel.app/",
+    slug: "/work/jk-hospital",
+    tier: 1,
+    description: "A trust-focused digital experience for an orthopedic and specialty hospital.",
+    coverImage: "/images/projects/jk-hospital/jk-hospital-desktop.webp",
+    filterTag: "Healthcare",
+
+    /* Case Study Extended Schema */
+    positioning: "A compassionate, trust-centered digital experience designed for patient clarity, doctor credentials, and 1-tap appointments.",
+    metadata: {
+      industry: "Healthcare & Orthopedic Surgery",
+      scope: "Patient UX & Clinic Website Development",
+      website: "jkhospital-ckt.vercel.app",
+      year: "2024"
+    },
+    businessContext: "JK Hospital is a specialized medical facility providing orthopedic, trauma, and surgical care. Patients and their families visiting the website are frequently dealing with urgent healthcare decisions and need immediate assurance.",
+    challenge: "Hospital websites in India are often cluttered with medical jargon, slow loading speeds, and buried contact numbers, causing patient anxiety and high bounce rates.",
+    objective: "Create an empathetic, crystal-clear website that builds immediate patient trust, highlights specialist doctor credentials, and makes booking a consultation frictionless.",
+    strategy: "We centered the experience around patient intent: finding the right doctor, understanding treatment options, locating the hospital on Google Maps, and contacting the emergency or appointment desk in one tap.",
+    ux: "Implemented prominent appointment actions, clear specialty cards (Joint Replacement, Trauma Care, Arthroscopy), doctor profiles with qualification badges, and accessible operating hours.",
+    visualDirection: "Soothing clinical blues, clean whites, high legibility typefaces, and authentic department imagery to evoke hygiene and medical competence.",
+    palette: [
+      { name: "Clinical Blue", hex: "#0284C7" },
+      { name: "Deep Care", hex: "#0C4A6E" },
+      { name: "Pure White", hex: "#FFFFFF" },
+      { name: "Calm Tint", hex: "#F0F9FF" }
+    ],
+    keyScreens: [
+      "/images/projects/jk-hospital/jk-hospital-desktop.webp",
+      "/images/projects/jk-hospital/jk-hospital-mobile.webp"
+    ],
+    screens: [
+      {
+        src: "/images/projects/jk-hospital/jk-hospital-desktop.webp",
+        label: "Desktop View",
+        mode: "desktop",
+        caption: "Patient-first desktop layout with clear specialty overview, doctor credentials, and instant appointment calls to action."
+      },
+      {
+        src: "/images/projects/jk-hospital/jk-hospital-mobile.webp",
+        label: "Mobile View",
+        mode: "mobile",
+        caption: "Mobile-optimized emergency and appointment view tailored for families checking details on the go."
+      }
+    ],
+    interactiveHighlights: [
+      "1-Tap Phone & WhatsApp Appointment Paths",
+      "Clear Specialty & Treatment Cards",
+      "Doctor Credential Highlights",
+      "Mobile-First Emergency Accessibility"
+    ],
+    responsiveExperience: "100% mobile-first optimization so anxious patients or family members can open directions or call the hospital directly from any smartphone.",
+    decisions: "Prioritized direct phone and WhatsApp booking over complicated multi-step medical intake forms that frustrate Indian patients.",
+    outcome: "Drastically reduced patient confusion, elevated local search visibility, and streamlined phone and WhatsApp appointment inquiries.",
+    technology: ["Next.js", "React", "CSS Modules", "Vercel"]
+  },
+  {
     id: "tiles-shop",
     title: "Tiles Shop",
     category: "Retail / Showroom",
@@ -354,6 +471,60 @@ export const projects = [
     responsiveExperience: "Mobile-optimized touch gestures for scrolling through texture swatches and showroom galleries.",
     decisions: "Avoided unnecessary online cart checkout, as Indian tile purchases require custom quantity calculation (sq. ft / boxes), shipping logistics, and dealer negotiations.",
     outcome: "Significant increase in qualified buyer leads visiting the showroom with shortlisted screenshots on their phones ready to order.",
+    technology: ["Next.js", "React", "CSS Modules", "Vercel"]
+  },
+  {
+    id: "devaksa",
+    title: "Devaksa",
+    category: "Corporate / Business",
+    status: "completed",
+    url: "https://devaksa.org/",
+    slug: "/work/devaksa",
+    tier: 1,
+    description: "A professional digital experience built to drive business goals and enterprise credibility.",
+    coverImage: "/images/projects/devaksa/devaksa.png",
+    filterTag: "Professional",
+
+    /* Case Study Extended Schema */
+    positioning: "A modern, credible digital presence for a fast-growing business organization.",
+    metadata: {
+      industry: "Corporate & Technology Solutions",
+      scope: "Brand Architecture & Full-Stack Web Development",
+      website: "devaksa.org",
+      year: "2024"
+    },
+    businessContext: "Devaksa needed an authoritative corporate website that communicates reliability, technical capability, and corporate standing to enterprise clients and partners.",
+    challenge: "Balancing corporate seriousness with modern digital elegance without falling into generic stock corporate templates.",
+    objective: "Build a high-speed, responsive digital experience that clearly positions Devaksa as an industry leader, inspires trust, and streamlines partner inquiries.",
+    strategy: "Focused on clean grid layouts, strong typographic hierarchy, and prominent proof points. Clear service breakdown and frictionless contact paths.",
+    ux: "Streamlined navigation, clear value proposition above the fold, and instant inquiry triggers.",
+    visualDirection: "Minimalist luxury aesthetic with deep dark accents, crisp white space, and subtle micro-interactions.",
+    palette: [
+      { name: "Obsidian Ink", hex: "#0A0A0A" },
+      { name: "Pure Paper", hex: "#FFFFFF" },
+      { name: "Slate Muted", hex: "#64748B" },
+      { name: "Accent Royal", hex: "#2563EB" }
+    ],
+    keyScreens: [
+      "/images/projects/devaksa/devaksa.png"
+    ],
+    screens: [
+      {
+        src: "/images/projects/devaksa/devaksa.png",
+        label: "Corporate Homepage",
+        mode: "desktop",
+        caption: "Authoritative corporate overview designed for enterprise clarity, credibility, and partner inquiries."
+      }
+    ],
+    interactiveHighlights: [
+      "Strong Typographic Hierarchy",
+      "Direct Partner Inquiry Flows",
+      "Verified Client Testimonial Proof",
+      "Fast Next.js Static Delivery"
+    ],
+    responsiveExperience: "Optimized for mobile and desktop, ensuring lightning-fast load times even on mobile connections.",
+    decisions: "Avoided bloated third-party CMS platforms in favor of modern Next.js for security, speed, and 100% asset control.",
+    outcome: "Directly led to verified client praise (Nishant Singh Chahuhaan testimonial) and enhanced corporate credibility with prospective enterprise clients.",
     technology: ["Next.js", "React", "CSS Modules", "Vercel"]
   },
   {
@@ -462,60 +633,6 @@ export const projects = [
     responsiveExperience: "Engineered specifically for single-handed mobile thumb interactions.",
     decisions: "Built using React state management and CSS Modules for zero runtime style overhead and instant page responsiveness.",
     outcome: "A high-converting marketplace frontend that demonstrates engineering precision and smooth user delight.",
-    technology: ["Next.js", "React", "CSS Modules", "Vercel"]
-  },
-  {
-    id: "devaksa",
-    title: "Devaksa",
-    category: "Corporate / Business",
-    status: "completed",
-    url: "https://devaksa.org/",
-    slug: "/work/devaksa",
-    tier: 1,
-    description: "A professional digital experience built to drive business goals and enterprise credibility.",
-    coverImage: "/images/projects/devaksa/devaksa.png",
-    filterTag: "Professional",
-
-    /* Case Study Extended Schema */
-    positioning: "A modern, credible digital presence for a fast-growing business organization.",
-    metadata: {
-      industry: "Corporate & Technology Solutions",
-      scope: "Brand Architecture & Full-Stack Web Development",
-      website: "devaksa.org",
-      year: "2024"
-    },
-    businessContext: "Devaksa needed an authoritative corporate website that communicates reliability, technical capability, and corporate standing to enterprise clients and partners.",
-    challenge: "Balancing corporate seriousness with modern digital elegance without falling into generic stock corporate templates.",
-    objective: "Build a high-speed, responsive digital experience that clearly positions Devaksa as an industry leader, inspires trust, and streamlines partner inquiries.",
-    strategy: "Focused on clean grid layouts, strong typographic hierarchy, and prominent proof points. Clear service breakdown and frictionless contact paths.",
-    ux: "Streamlined navigation, clear value proposition above the fold, and instant inquiry triggers.",
-    visualDirection: "Minimalist luxury aesthetic with deep dark accents, crisp white space, and subtle micro-interactions.",
-    palette: [
-      { name: "Obsidian Ink", hex: "#0A0A0A" },
-      { name: "Pure Paper", hex: "#FFFFFF" },
-      { name: "Slate Muted", hex: "#64748B" },
-      { name: "Accent Royal", hex: "#2563EB" }
-    ],
-    keyScreens: [
-      "/images/projects/devaksa/devaksa.png"
-    ],
-    screens: [
-      {
-        src: "/images/projects/devaksa/devaksa.png",
-        label: "Corporate Homepage",
-        mode: "desktop",
-        caption: "Authoritative corporate overview designed for enterprise clarity, credibility, and partner inquiries."
-      }
-    ],
-    interactiveHighlights: [
-      "Strong Typographic Hierarchy",
-      "Direct Partner Inquiry Flows",
-      "Verified Client Testimonial Proof",
-      "Fast Next.js Static Delivery"
-    ],
-    responsiveExperience: "Optimized for mobile and desktop, ensuring lightning-fast load times even on mobile connections.",
-    decisions: "Avoided bloated third-party CMS platforms in favor of modern Next.js for security, speed, and 100% asset control.",
-    outcome: "Directly led to verified client praise (Nishant Singh Chahuhaan testimonial) and enhanced corporate credibility with prospective enterprise clients.",
     technology: ["Next.js", "React", "CSS Modules", "Vercel"]
   }
 ];

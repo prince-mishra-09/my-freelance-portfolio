@@ -6,33 +6,40 @@ const categories = [
   {
     num: "01",
     title: "3D Interactive & Fashion",
-    tags: "Ongoing · 3D GLB Viewer · Virtual Wardrobe",
+    tags: "Live · 3D GLB Viewer · Virtual Wardrobe",
     href: "/work/atelier-kora",
     projectContext: "Atelier Kora"
   },
   {
     num: "02",
+    title: "Healthcare & Dental",
+    tags: "Dental Clinics · Hospitals · Doctors",
+    href: "/work/agrawal-dental",
+    projectContext: "Agrawal Dental Care"
+  },
+  {
+    num: "03",
+    title: "Hospitality & Dining",
+    tags: "Restaurants · Fine Dining · Reservations",
+    href: "/work/gourmet-noir",
+    projectContext: "Gourmet Noir"
+  },
+  {
+    num: "04",
     title: "Professional Services",
     tags: "Accounting · Consulting · CA Firms",
     href: "/work/taxpex",
     projectContext: "Taxpex"
   },
   {
-    num: "03",
-    title: "Healthcare",
-    tags: "Clinics · Hospitals · Doctors",
-    href: "/work/jk-hospital",
-    projectContext: "JK Hospital"
-  },
-  {
-    num: "04",
+    num: "05",
     title: "Retail & Showrooms",
     tags: "Tiles · Optics · Lifestyle",
     href: "/work/tiles-shop",
     projectContext: "Tiles Shop"
   },
   {
-    num: "05",
+    num: "06",
     title: "Premium Services",
     tags: "Interior · Architecture · Creative",
     href: "/work/interior-design",

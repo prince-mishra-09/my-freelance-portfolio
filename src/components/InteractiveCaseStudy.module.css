@@ -24,6 +24,32 @@
   opacity: 1;
 }
 
+.breadcrumbRight {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.shareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.shareBtn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
 .ongoingTopPill {
   display: inline-flex;
   align-items: center;

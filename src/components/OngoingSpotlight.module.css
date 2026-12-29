@@ -55,6 +55,68 @@
   color: var(--text-secondary);
 }
 
+.featuredBadge {
+  color: var(--accent-color);
+  background: rgba(49, 87, 255, 0.08);
+  border-color: rgba(49, 87, 255, 0.22);
+}
+
+.featuredDot {
+  background-color: var(--accent-color);
+  animation: pulseBlue 2s ease-in-out infinite;
+}
+
+@keyframes pulseBlue {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(49, 87, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(49, 87, 255, 0);
+  }
+}
+
+.liveMetaLink {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.liveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 18px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.liveBtn:hover {
+  border-color: var(--text-primary);
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.arrowUp {
+  transition: transform 0.2s ease;
+}
+
+.liveBtn:hover .arrowUp {
+  transform: translate(2px, -2px);
+}
+
+.urlBadgeDev {
+  font-weight: 600;
+  color: #B45309;
+}
+
 /* Main Card */
 .card {
   background: #FFFFFF;

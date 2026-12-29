@@ -3,17 +3,17 @@ import Image from 'next/image';
 import Section from './Section';
 import OngoingSpotlight from './OngoingSpotlight';
 import { projects } from '@/data/projects';
-import { ClockIcon } from './Icons';
+import { WhatsAppIcon } from './Icons';
 import styles from './WorkSection.module.css';
 
 export default function WorkSection() {
-  const ongoingProject = projects.find(p => p.status === 'ongoing');
+  const spotlightProject = projects.find(p => p.featured || p.status === 'ongoing');
   const flagshipProjects = projects
-    .filter(p => p.tier === 1 && p.status !== 'ongoing')
+    .filter(p => p.tier === 1 && p.id !== spotlightProject?.id)
     .slice(0, 4);
 
   const supportingProjects = projects.filter(
-    p => p.status !== 'ongoing' && !flagshipProjects.some(fp => fp.id === p.id)
+    p => p.id !== spotlightProject?.id && !flagshipProjects.some(fp => fp.id === p.id)
   );
 
   return (
@@ -22,12 +22,12 @@ export default function WorkSection() {
       <div className={styles.header}>
         <h2 className={styles.title}>Selected work</h2>
         <p className={styles.subtitle}>
-          From what I&apos;m actively building right now to live websites shipped across professional services, healthcare, retail and premium brands.
+          Live websites and interactive experiences across 3D fashion, dental &amp; healthcare clinics, fine dining, accounting firms, interiors, and retail showrooms.
         </p>
       </div>
 
-      {/* Ongoing Project Spotlight — Always on top */}
-      {ongoingProject && <OngoingSpotlight project={ongoingProject} />}
+      {/* Featured / Ongoing Project Spotlight — Always on top */}
+      {spotlightProject && <OngoingSpotlight project={spotlightProject} />}
 
       {/* Completed Flagship Projects */}
       <div className={styles.projects}>
@@ -45,17 +45,22 @@ export default function WorkSection() {
                 
                 <div className={styles.actions}>
                   <Link href={project.slug} className={styles.primaryAction}>
-                    View case study <span className={styles.arrow}>&rarr;</span>
+                    Interactive case study <span className={styles.arrow}>&rarr;</span>
                   </Link>
                   {project.url ? (
                     <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.secondaryAction}>
                       Visit Live Website <span className={styles.arrowUp}>&#8599;</span>
                     </a>
                   ) : (
-                    <span className={styles.comingSoonInline}>
-                      <ClockIcon size={14} />
-                      <span>Coming Soon</span>
-                    </span>
+                    <a
+                      href={`https://api.whatsapp.com/send?phone=919889338352&text=${encodeURIComponent(`Hi Prince, please share the live demo link for the ${project.title} website!`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.comingSoonInline}
+                    >
+                      <WhatsAppIcon size={14} />
+                      <span>Request Live Link</span>
+                    </a>
                   )}
                 </div>
               </div>
@@ -68,7 +73,7 @@ export default function WorkSection() {
                         src={project.coverImage} 
                         alt={`${project.title} website preview`}
                         fill
-                        style={{ objectFit: 'cover' }}
+                        style={{ objectFit: 'cover', objectPosition: 'center top' }}
                         sizes="(max-width: 1024px) 100vw, 50vw"
                       />
                     )}
@@ -84,7 +89,7 @@ export default function WorkSection() {
       {/* Supporting Work Section / Final CTA */}
       <div className={styles.footer}>
         <div className={styles.supportingWork}>
-          <p className={styles.supportingTitle}>Also featuring</p>
+          <p className={styles.supportingTitle}>More projects ({supportingProjects.length})</p>
           <ul className={styles.supportingList}>
             {supportingProjects.map(project => (
               <li key={project.id}>
@@ -98,7 +103,7 @@ export default function WorkSection() {
         
         <div className={styles.viewAllWrapper}>
           <Link href="/work" className="btn-primary">
-            View all work &rarr;
+            View all {projects.length} projects &rarr;
           </Link>
         </div>
       </div>

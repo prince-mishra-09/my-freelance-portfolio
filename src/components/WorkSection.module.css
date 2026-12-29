@@ -137,8 +137,13 @@
   align-items: center;
   gap: 6px;
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--text-secondary);
+  font-weight: 600;
+  color: #15803D;
+  transition: opacity 0.2s ease;
+}
+
+.comingSoonInline:hover {
+  opacity: 0.75;
 }
 
 .supportingLink {

@@ -13,8 +13,8 @@ const services = [
   {
     num: "02",
     id: "clinic",
-    title: "Clinic & Healthcare Websites",
-    description: "For doctors, multi-specialty clinics and hospitals where patient clarity, doctor credentials and 1-tap WhatsApp booking matter most.",
+    title: "Clinic, Dental & Healthcare Websites",
+    description: "For dentists, clinics and hospitals where patient trust, clear doctor credentials and 1-tap WhatsApp booking matter most.",
     href: "/services#clinic"
   },
   {
@@ -27,12 +27,19 @@ const services = [
   {
     num: "04",
     id: "ecommerce",
-    title: "E-Commerce & Digital Storefronts",
-    description: "For brands that need ultra-fast mobile catalog browsing, smooth Razorpay/Cashfree checkout, and WhatsApp order flow.",
+    title: "E-Commerce & Interactive 3D Stores",
+    description: "For modern fashion & D2C brands wanting ultra-fast storefronts, interactive 3D previews, smooth checkout, and WhatsApp order flow.",
     href: "/services#ecommerce"
   },
   {
     num: "05",
+    id: "hospitality",
+    title: "Restaurant & Hospitality Websites",
+    description: "For fine-dining restaurants, cafés and gourmet kitchens needing appetite-first visuals, table reservations, and direct online orders.",
+    href: "/work/gourmet-noir"
+  },
+  {
+    num: "06",
     id: "redesign",
     title: "Website Redesign & Conversion Overhaul",
     description: "For established businesses whose current website is slow, outdated, looks broken on smartphones, or brings zero enquiries.",

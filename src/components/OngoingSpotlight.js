@@ -7,6 +7,7 @@ import { ClockIcon, CubeIcon } from './Icons';
 import styles from './OngoingSpotlight.module.css';
 
 export default function OngoingSpotlight({ project }) {
+  const isOngoing = project.status === 'ongoing';
   const screens = project.screens?.length
     ? project.screens
     : [{ src: project.coverImage, label: 'Preview', caption: project.description }];
@@ -33,14 +34,28 @@ export default function OngoingSpotlight({ project }) {
   return (
     <div className={styles.spotlightWrapper}>
       <div className={styles.spotlightHeaderRow}>
-        <div className={styles.statusBadge}>
-          <span className={styles.pulseDot} aria-hidden="true"></span>
-          <span>Currently Building · Ongoing Project</span>
+        <div className={`${styles.statusBadge} ${isOngoing ? '' : styles.featuredBadge}`}>
+          <span className={`${styles.pulseDot} ${isOngoing ? '' : styles.featuredDot}`} aria-hidden="true"></span>
+          <span>
+            {isOngoing ? 'Currently Building · Ongoing Project' : 'Featured Live Launch · Interactive 3D'}
+          </span>
         </div>
-        <span className={styles.comingSoonMeta}>
-          <ClockIcon size={14} />
-          <span>Live Link: Coming Soon</span>
-        </span>
+
+        {project.url ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.liveMetaLink}
+          >
+            <span>{project.metadata?.website || 'Visit Live Site'} &#8599;</span>
+          </a>
+        ) : (
+          <span className={styles.comingSoonMeta}>
+            <ClockIcon size={14} />
+            <span>Live Link: Coming Soon</span>
+          </span>
+        )}
       </div>
 
       <article className={styles.card}>
@@ -64,32 +79,34 @@ export default function OngoingSpotlight({ project }) {
             </ul>
           )}
 
-          {/* Live Build Progress */}
-          <div className={styles.progressBox}>
-            <div className={styles.progressTop}>
-              <span className={styles.progressLabel}>Build Progress</span>
-              <span className={styles.progressValue}>{project.overallProgress ?? 74}% Complete</span>
-            </div>
-            <div
-              className={styles.progressTrack}
-              role="progressbar"
-              aria-valuenow={project.overallProgress ?? 74}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label="Ongoing project build progress"
-            >
+          {/* Build progress bar only shown while ongoing */}
+          {isOngoing && (
+            <div className={styles.progressBox}>
+              <div className={styles.progressTop}>
+                <span className={styles.progressLabel}>Build Progress</span>
+                <span className={styles.progressValue}>{project.overallProgress ?? 74}% Complete</span>
+              </div>
               <div
-                className={styles.progressFill}
-                style={{ width: `${project.overallProgress ?? 74}%` }}
-              />
+                className={styles.progressTrack}
+                role="progressbar"
+                aria-valuenow={project.overallProgress ?? 74}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Ongoing project build progress"
+              >
+                <div
+                  className={styles.progressFill}
+                  style={{ width: `${project.overallProgress ?? 74}%` }}
+                />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Interactive Screen Toggle Pills */}
           {screens.length > 1 && (
             <div className={styles.switcherGroup}>
-              <span className={styles.switcherHint}>Switch live preview:</span>
-              <div className={styles.switcherPills} role="tablist" aria-label="Ongoing project previews">
+              <span className={styles.switcherHint}>Switch preview:</span>
+              <div className={styles.switcherPills} role="tablist" aria-label="Featured project previews">
                 {screens.map((screen, idx) => (
                   <button
                     key={screen.src}
@@ -108,13 +125,26 @@ export default function OngoingSpotlight({ project }) {
 
           <div className={styles.actions}>
             <Link href={project.slug} className={styles.primaryBtn}>
-              <span>Explore Ongoing Build</span>
+              <span>{isOngoing ? 'Explore Ongoing Build' : 'Interactive Case Study'}</span>
               <span className={styles.arrow}>&rarr;</span>
             </Link>
-            <span className={styles.comingSoonPill} aria-label="Live website coming soon">
-              <ClockIcon size={14} />
-              <span>Live Site · Coming Soon</span>
-            </span>
+
+            {project.url ? (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.liveBtn}
+              >
+                <span>Visit Live Website</span>
+                <span className={styles.arrowUp}>&#8599;</span>
+              </a>
+            ) : (
+              <span className={styles.comingSoonPill} aria-label="Live website coming soon">
+                <ClockIcon size={14} />
+                <span>Live Site · Coming Soon</span>
+              </span>
+            )}
           </div>
         </div>
 
@@ -122,7 +152,7 @@ export default function OngoingSpotlight({ project }) {
           <Link
             href={project.slug}
             className={styles.previewLink}
-            aria-label={`Explore ongoing case study for ${project.title}`}
+            aria-label={`Explore case study for ${project.title}`}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >
@@ -139,8 +169,10 @@ export default function OngoingSpotlight({ project }) {
                   <span className={styles.dotGreen}></span>
                 </div>
                 <div className={styles.browserUrl}>
-                  <span>{project.id}.preview</span>
-                  <span className={styles.urlBadge}>In Dev</span>
+                  <span>{project.url ? (project.metadata?.website || `${project.id}.live`) : `${project.id}.preview`}</span>
+                  <span className={isOngoing ? styles.urlBadgeDev : styles.urlBadge}>
+                    {isOngoing ? 'In Dev' : 'Live'}
+                  </span>
                 </div>
               </div>
 
