@@ -5,41 +5,48 @@ import styles from './CategoriesSection.module.css';
 const categories = [
   {
     num: "01",
+    title: "App Development",
+    tags: "Mobile Apps · Kitchen KDS · Admin Hubs · GPS",
+    href: "/work/city-express",
+    projectContext: "City Express"
+  },
+  {
+    num: "02",
     title: "3D Interactive & Fashion",
     tags: "Live · 3D GLB Viewer · Virtual Wardrobe",
     href: "/work/atelier-kora",
     projectContext: "Atelier Kora"
   },
   {
-    num: "02",
+    num: "03",
     title: "Healthcare & Dental",
     tags: "Dental Clinics · Hospitals · Doctors",
     href: "/work/agrawal-dental",
     projectContext: "Agrawal Dental Care"
   },
   {
-    num: "03",
+    num: "04",
     title: "Hospitality & Dining",
     tags: "Restaurants · Fine Dining · Reservations",
     href: "/work/gourmet-noir",
     projectContext: "Gourmet Noir"
   },
   {
-    num: "04",
+    num: "05",
     title: "Professional Services",
     tags: "Accounting · Consulting · CA Firms",
     href: "/work/taxpex",
     projectContext: "Taxpex"
   },
   {
-    num: "05",
+    num: "06",
     title: "Retail & Showrooms",
     tags: "Tiles · Optics · Lifestyle",
     href: "/work/tiles-shop",
     projectContext: "Tiles Shop"
   },
   {
-    num: "06",
+    num: "07",
     title: "Premium Services",
     tags: "Interior · Architecture · Creative",
     href: "/work/interior-design",

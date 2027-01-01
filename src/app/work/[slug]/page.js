@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { projects } from '@/data/projects';
 import InteractiveCaseStudy from '@/components/InteractiveCaseStudy';
+import CityExpressCaseStudy from '@/components/CityExpressCaseStudy';
 import CtaSection from '@/components/CtaSection';
 
 export async function generateStaticParams() {
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }) {
 
   return {
     title: `${project.title}${statusSuffix} — Case Study | Xwaked`,
-    description: project.description || `Website design and development case study for ${project.title}.`,
+    description: project.description || `Case study for ${project.title}.`,
     openGraph: {
       title: `${project.title}${statusSuffix} — Case Study | Xwaked`,
       description: project.description,
@@ -42,7 +43,11 @@ export default async function CaseStudyPage({ params }) {
 
   return (
     <main>
-      <InteractiveCaseStudy project={project} nextProject={nextProject} />
+      {project.layout === 'ecosystem' ? (
+        <CityExpressCaseStudy project={project} nextProject={nextProject} />
+      ) : (
+        <InteractiveCaseStudy project={project} nextProject={nextProject} />
+      )}
       <CtaSection />
     </main>
   );

@@ -1,5 +1,266 @@
 export const projects = [
   {
+    id: "city-express",
+    title: "City Express",
+    subtitle: "Hyperlocal Food & Grocery Delivery Ecosystem",
+    category: "App Development · Multi-App System",
+    layout: "ecosystem",
+    status: "completed",
+    statusLabel: "Featured App Ecosystem",
+    liveStatus: "Demo on Request",
+    url: null,
+    slug: "/work/city-express",
+    tier: 1,
+    featured: true,
+    description: "A complete multi-app hyperlocal delivery ecosystem combining a Customer App (Food + Grocery), Restaurant Partner KDS App, Delivery Partner Network, and Web Admin Operations Hub with live GPS tracking.",
+    coverImage: "/images/projects/city-express/admin/fleet-map.png",
+    secondaryImage: "/images/projects/city-express/customer/tracking.png",
+    filterTag: "App Development",
+    tags: ["Customer App", "Restaurant KDS", "Live GPS Fleet", "Admin Web Hub"],
+
+    positioning: "One unified product ecosystem built so customers order seamlessly, kitchens accept in real time, riders navigate with live GPS, and operations teams control every hub from a single dashboard.",
+    metadata: {
+      industry: "Quick-Commerce & Food Delivery",
+      scope: "Mobile Apps, Kitchen KDS & Web Admin Hub",
+      website: "Demo walkthrough on request",
+      year: "2026 · App Ecosystem"
+    },
+    businessContext: "Running a local food and grocery delivery business requires far more than a single customer-facing app. Orders fail when kitchens miss notifications, dispatchers cannot see riders, or customers are left guessing where their food is. City Express brings every stakeholder onto one connected platform.",
+    challenge: "Designing four distinct experiences (Customers, Restaurant Kitchens, Delivery Riders, and HQ Operations) that stay visually cohesive, fast to learn on budget Android phones, and tightly synchronized during peak lunch and dinner rushes.",
+    objective: "Create an intuitive, reliable end-to-end delivery suite covering discovery, customization, checkout, real-time kitchen acceptance, GPS route tracking with 4-digit PIN handoff, and multi-hub operations control.",
+    strategy: "Split the product into role-specific interfaces so nobody sees clutter they do not need: bright yellow/green clarity for shoppers, loud high-contrast Accept/Reject cards for kitchens, and a crisp web command center for HQ operators managing dark stores, payouts, and live riders.",
+    ux: "Customers toggle smoothly between Grocery and Food inside a single bottom navigation bar, customize dishes with variants/add-ons, and verify doorstep delivery with a 4-digit PIN. Partner restaurants use instant New/Cooking/Ready counters, one-tap stock toggles, and loud order alert controls.",
+    visualDirection: "High-visibility quick-commerce design system anchored by Express Green (#14532D), energetic Brand Yellow (#FACC15), and Alert Amber (#D97706) against crisp white cards so text stays effortlessly legible outdoors and inside busy kitchens.",
+    palette: [
+      { name: "Express Green", hex: "#14532D" },
+      { name: "Brand Yellow", hex: "#FACC15" },
+      { name: "Alert Amber", hex: "#D97706" },
+      { name: "Pure Surface", hex: "#FFFFFF" },
+      { name: "Soft Canvas", hex: "#F5F5F0" }
+    ],
+    keyScreens: [
+      "/images/projects/city-express/admin/fleet-map.png",
+      "/images/projects/city-express/customer/grocery-home.png",
+      "/images/projects/city-express/customer/food-home.png",
+      "/images/projects/city-express/customer/tracking.png",
+      "/images/projects/city-express/restaurant/kds-pending.png",
+      "/images/projects/city-express/admin/dashboard.png"
+    ],
+    screens: [
+      {
+        src: "/images/projects/city-express/admin/fleet-map.png",
+        label: "Admin Live Fleet Map",
+        mode: "desktop",
+        caption: "Real-time delivery rider map tracking active hubs (dark store & warehouse), vehicle speeds, and rider availability."
+      },
+      {
+        src: "/images/projects/city-express/customer/tracking.png",
+        label: "Customer Live Tracking",
+        mode: "mobile",
+        caption: "Doorstep ETA, 4-digit delivery verification PIN, live GPS route preview, and assigned EV rider contact."
+      },
+      {
+        src: "/images/projects/city-express/restaurant/kds-pending.png",
+        label: "Restaurant KDS App",
+        mode: "mobile",
+        caption: "Live Kitchen Display feed with New/Cooking/Ready counters, cooking notes, and instant Accept/Reject controls."
+      },
+      {
+        src: "/images/projects/city-express/admin/dashboard.png",
+        label: "Admin Operations Hub",
+        mode: "desktop",
+        caption: "Multi-store operations dashboard showing revenue velocity, order volume trajectory, low-stock alerts, and hub SLA health."
+      }
+    ],
+    appModules: [
+      {
+        id: "customer",
+        title: "Customer App",
+        badge: "8 Screens · Mobile",
+        mode: "mobile",
+        summary: "A dual-purpose Food & Grocery mobile app built for rapid everyday discovery, custom dish add-ons, clear billing, and reassuring live GPS order tracking.",
+        screens: [
+          {
+            step: "01",
+            src: "/images/projects/city-express/customer/welcome.png",
+            label: "Welcome & Onboarding",
+            caption: "Clean trust-first entry screen explaining fresh quality, fair pricing, and hygienic doorstep delivery."
+          },
+          {
+            step: "02",
+            src: "/images/projects/city-express/customer/grocery-home.png",
+            label: "Grocery Home Hub",
+            caption: "GPS location header, quick search, daily deals banner, direct switch into Food Delivery, and category shortcuts."
+          },
+          {
+            step: "03",
+            src: "/images/projects/city-express/customer/food-home.png",
+            label: "Food Discovery Home",
+            caption: "Pure Veg filter pill, cuisine carousel, live kitchen badges, estimated delivery times, and nearby restaurant cards."
+          },
+          {
+            step: "04",
+            src: "/images/projects/city-express/customer/food-list.png",
+            label: "Nearby Restaurants Feed",
+            caption: "Scrollable listing highlighting ratings, distance, dish counts, minimum order values, and Pure Veg tags."
+          },
+          {
+            step: "05",
+            src: "/images/projects/city-express/customer/menu.png",
+            label: "Restaurant Menu View",
+            caption: "Hero banner with rating, prep time, distance, FSSAI license badge, veg/non-veg indicators, and quick ADD controls."
+          },
+          {
+            step: "06",
+            src: "/images/projects/city-express/customer/customize.png",
+            label: "Portion & Add-On Sheet",
+            caption: "Bottom sheet for selecting required portion sizes (Regular / Family Handi) and optional pairings with live total updates."
+          },
+          {
+            step: "07",
+            src: "/images/projects/city-express/customer/checkout.png",
+            label: "Food Checkout",
+            caption: "Live GPS delivery address, cooking instructions for the chef, promo code input, itemized fees, and one-tap order placement."
+          },
+          {
+            step: "08",
+            src: "/images/projects/city-express/customer/tracking.png",
+            label: "Live GPS Tracking & PIN",
+            caption: "Real-time ETA card, 4-digit doorstep verification PIN, live route map with rider speed, and assigned delivery partner card."
+          }
+        ]
+      },
+      {
+        id: "restaurant",
+        title: "Restaurant Partner & KDS",
+        badge: "4 Screens · Mobile",
+        mode: "mobile",
+        summary: "Built for fast-paced Indian kitchens so owners and chefs can accept incoming orders loudly, control dish stock in one tap, and toggle outlet availability.",
+        screens: [
+          {
+            step: "01",
+            src: "/images/projects/city-express/restaurant/kds-pending.png",
+            label: "Live Kitchen KDS Feed",
+            caption: "Real-time incoming order cards with Live Feed status, New/Cooking/Ready tabs, cooking instructions, customer call button, and Accept/Reject actions."
+          },
+          {
+            step: "02",
+            src: "/images/projects/city-express/restaurant/orders.png",
+            label: "Partner Orders & Sales",
+            caption: "Summary counters for Total Orders, Total Sales, Active Cooking, and Ready for Pickup with searchable filter pills."
+          },
+          {
+            step: "03",
+            src: "/images/projects/city-express/restaurant/menu.png",
+            label: "Menu & Stock Control",
+            caption: "Live in-stock toggles, transparent partner vs app pricing, prep times, variant/add-on counts, edit/delete actions, and quick Add Dish button."
+          },
+          {
+            step: "04",
+            src: "/images/projects/city-express/restaurant/outlet.png",
+            label: "Outlet Settings & Alerts",
+            caption: "Outlet Online switch, hours, FSSAI details, commission summary, loud order chime toggle, push alert health, and ringtone tester."
+          }
+        ]
+      },
+      {
+        id: "admin",
+        title: "Admin Web Operations Hub",
+        badge: "6 Screens · Desktop",
+        mode: "desktop",
+        summary: "A centralized web command center for HQ operators to monitor revenue, dark stores, live delivery fleet GPS, web KDS backups, order fulfillment, and restaurant onboarding.",
+        screens: [
+          {
+            step: "01",
+            src: "/images/projects/city-express/admin/dashboard.png",
+            label: "Operations Dashboard",
+            caption: "Executive overview tracking revenue velocity, order volume trajectory, active customers, low-stock alerts, and dark store / warehouse SLA health."
+          },
+          {
+            step: "02",
+            src: "/images/projects/city-express/admin/fleet-map.png",
+            label: "Live Fleet GPS Map",
+            caption: "Interactive live rider map displaying active pins, hub radii, vehicle telemetry (speed, EV/bike type), and online/available/offline fleet status."
+          },
+          {
+            step: "03",
+            src: "/images/projects/city-express/admin/kds-web.png",
+            label: "Kitchen Live KDS (Web)",
+            caption: "Browser-based kitchen backup allowing operators to accept orders with custom 15m/20m/25m/35m prep time estimates and monitor counters."
+          },
+          {
+            step: "04",
+            src: "/images/projects/city-express/admin/orders.png",
+            label: "Order Fulfillment Queue",
+            caption: "Searchable multi-store order table with status filters, CSV export, rider assignment column, and clear fulfillment badges."
+          },
+          {
+            step: "05",
+            src: "/images/projects/city-express/admin/order-detail.png",
+            label: "Order Detail & Packing Slip",
+            caption: "Complete item breakdown, destination instructions, payment method, fulfillment facility code, assigned rider card, and print packing slip."
+          },
+          {
+            step: "06",
+            src: "/images/projects/city-express/admin/restaurants.png",
+            label: "Restaurant Partners Directory",
+            caption: "Manage onboarding, city filtering, FSSAI compliance, prep times, delivery radii, commission percentages, menus, and quick KDS access."
+          }
+        ]
+      }
+    ],
+    orderFlow: [
+      {
+        num: "01",
+        title: "Customer Orders",
+        actor: "Customer App",
+        summary: "Shopper picks food or groceries, customizes portions & add-ons, adds chef notes, and checks out with live GPS address detection.",
+        screen: "/images/projects/city-express/customer/checkout.png",
+        mode: "mobile",
+        caption: "Itemized checkout with live GPS location, cooking instructions, promo codes, and transparent fee breakdown."
+      },
+      {
+        num: "02",
+        title: "Kitchen Accepts (KDS)",
+        actor: "Restaurant Partner App",
+        summary: "The order rings live on the restaurant's KDS feed with veg/non-veg indicators, cooking notes, and one-tap Accept or Reject.",
+        screen: "/images/projects/city-express/restaurant/kds-pending.png",
+        mode: "mobile",
+        caption: "Kitchen staff immediately see every item, customer note, and order total inside the live feed."
+      },
+      {
+        num: "03",
+        title: "Fleet Dispatched (Live GPS)",
+        actor: "Admin Operations Hub",
+        summary: "HQ tracks active riders, dark store hubs, vehicle speed, and delivery assignments in real time from the Live Fleet Map.",
+        screen: "/images/projects/city-express/admin/fleet-map.png",
+        mode: "desktop",
+        caption: "Dispatch teams monitor rider telemetry, hub coverage radii, and active delivery assignments across the city."
+      },
+      {
+        num: "04",
+        title: "PIN-Verified Delivery",
+        actor: "Customer Live Tracking",
+        summary: "The customer tracks the approaching rider on the live map and completes handoff securely using a unique 4-digit delivery PIN.",
+        screen: "/images/projects/city-express/customer/tracking.png",
+        mode: "mobile",
+        caption: "Live ETA, real-time route map, assigned partner details, and secure 4-digit doorstep verification PIN."
+      }
+    ],
+    interactiveHighlights: [
+      "Unified Grocery + Food Ordering Experience",
+      "Real-Time Kitchen KDS with Sound Alerts & Stock Toggles",
+      "Live Fleet GPS Map with Rider Telemetry & Hub Radii",
+      "4-Digit PIN Delivery Verification Flow",
+      "Multi-Store Admin Operations Hub & CSV Exports",
+      "Dedicated Role-Specific Interfaces (Zero Clutter)"
+    ],
+    responsiveExperience: "Mobile apps are built for one-handed outdoor and kitchen use with large tap targets and clear contrast; the Operations Hub maximizes wide desktop screens for dense tables, charts, and fleet maps.",
+    decisions: "Separated high-urgency kitchen workflows (loud chimes, giant Accept/Mark Ready buttons) from deep HQ analytics (payouts, commissions, stock transfers) so every user gets the fastest screen for their exact job.",
+    outcome: "A full-scale showcase demonstrating end-to-end product architecture across consumer mobile apps, merchant operations, and real-time logistics dashboards. Note: Preview screens display structured demo data. Request a guided walkthrough on WhatsApp.",
+    technology: ["Mobile Apps (Customer & Partner)", "Admin Web Hub", "Live GPS Fleet Tracking", "Real-Time Kitchen KDS", "Multi-Hub Order Workflow"]
+  },
+  {
     id: "atelier-kora",
     title: "Atelier Kora",
     subtitle: "Quiet Form · Modern Craft",
@@ -10,7 +271,7 @@ export const projects = [
     url: "https://modern-3d-clothing.vercel.app/",
     slug: "/work/atelier-kora",
     tier: 1,
-    featured: true,
+    featured: false,
     overallProgress: 100,
     description: "An interactive 3D clothing and virtual wardrobe storefront where shoppers browse garments on a drifting hanging line and inspect pieces inside a real-time 3D viewer.",
     coverImage: "/images/projects/atelier-kora/atelier-kora-wardrobe.jpg",

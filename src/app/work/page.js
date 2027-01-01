@@ -15,6 +15,7 @@ export default function WorkPage() {
 
   const filters = [
     "All",
+    "App Development",
     ...(ongoingProjects.length > 0 ? ["Ongoing"] : []),
     "3D / Interactive",
     "Healthcare",

@@ -3,19 +3,21 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ClockIcon, CubeIcon } from './Icons';
+import { ClockIcon, CubeIcon, LayersIcon, WhatsAppIcon } from './Icons';
 import styles from './OngoingSpotlight.module.css';
 
 export default function OngoingSpotlight({ project }) {
   const isOngoing = project.status === 'ongoing';
+  const isEcosystem = project.layout === 'ecosystem';
   const screens = project.screens?.length
     ? project.screens
-    : [{ src: project.coverImage, label: 'Preview', caption: project.description }];
+    : [{ src: project.coverImage, label: 'Preview', mode: 'desktop', caption: project.description }];
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const activeScreen = screens[activeIndex] || screens[0];
+  const isMobileSlide = activeScreen?.mode === 'mobile';
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -34,10 +36,23 @@ export default function OngoingSpotlight({ project }) {
   return (
     <div className={styles.spotlightWrapper}>
       <div className={styles.spotlightHeaderRow}>
-        <div className={`${styles.statusBadge} ${isOngoing ? '' : styles.featuredBadge}`}>
-          <span className={`${styles.pulseDot} ${isOngoing ? '' : styles.featuredDot}`} aria-hidden="true"></span>
+        <div
+          className={`${styles.statusBadge} ${
+            isOngoing ? '' : isEcosystem ? styles.ecosystemBadge : styles.featuredBadge
+          }`}
+        >
+          <span
+            className={`${styles.pulseDot} ${
+              isOngoing ? '' : isEcosystem ? styles.ecosystemDot : styles.featuredDot
+            }`}
+            aria-hidden="true"
+          ></span>
           <span>
-            {isOngoing ? 'Currently Building · Ongoing Project' : 'Featured Live Launch · Interactive 3D'}
+            {isOngoing
+              ? 'Currently Building · Ongoing Project'
+              : isEcosystem
+                ? 'Featured App Development · Multi-App Ecosystem'
+                : 'Featured Live Launch · Interactive 3D'}
           </span>
         </div>
 
@@ -52,8 +67,8 @@ export default function OngoingSpotlight({ project }) {
           </a>
         ) : (
           <span className={styles.comingSoonMeta}>
-            <ClockIcon size={14} />
-            <span>Live Link: Coming Soon</span>
+            {isEcosystem ? <LayersIcon size={14} /> : <ClockIcon size={14} />}
+            <span>{isEcosystem ? 'Demo Walkthrough on Request' : 'Live Link: Coming Soon'}</span>
           </span>
         )}
       </div>
@@ -61,7 +76,11 @@ export default function OngoingSpotlight({ project }) {
       <article className={styles.card}>
         <div className={styles.infoCol}>
           <div className={styles.categoryLine}>
-            <CubeIcon size={15} className={styles.cubeIcon} />
+            {isEcosystem ? (
+              <LayersIcon size={15} className={styles.cubeIcon} />
+            ) : (
+              <CubeIcon size={15} className={styles.cubeIcon} />
+            )}
             <span>{project.category}</span>
           </div>
 
@@ -125,7 +144,13 @@ export default function OngoingSpotlight({ project }) {
 
           <div className={styles.actions}>
             <Link href={project.slug} className={styles.primaryBtn}>
-              <span>{isOngoing ? 'Explore Ongoing Build' : 'Interactive Case Study'}</span>
+              <span>
+                {isOngoing
+                  ? 'Explore Ongoing Build'
+                  : isEcosystem
+                    ? 'Explore App Case Study'
+                    : 'Interactive Case Study'}
+              </span>
               <span className={styles.arrow}>&rarr;</span>
             </Link>
 
@@ -138,6 +163,16 @@ export default function OngoingSpotlight({ project }) {
               >
                 <span>Visit Live Website</span>
                 <span className={styles.arrowUp}>&#8599;</span>
+              </a>
+            ) : isEcosystem ? (
+              <a
+                href={`https://api.whatsapp.com/send?phone=919889338352&text=${encodeURIComponent(`Hi Prince, I saw the ${project.title} app ecosystem on xwaked.com and would like a demo walkthrough!`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.liveBtn}
+              >
+                <WhatsAppIcon size={15} />
+                <span>Request App Demo</span>
               </a>
             ) : (
               <span className={styles.comingSoonPill} aria-label="Live website coming soon">
@@ -156,45 +191,59 @@ export default function OngoingSpotlight({ project }) {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >
-            <div
-              className={styles.browserFrame}
-              style={{
-                transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-              }}
-            >
-              <div className={styles.browserBar}>
-                <div className={styles.browserDots}>
-                  <span className={styles.dotRed}></span>
-                  <span className={styles.dotYellow}></span>
-                  <span className={styles.dotGreen}></span>
-                </div>
-                <div className={styles.browserUrl}>
-                  <span>{project.title}</span>
-                  <span className={isOngoing ? styles.urlBadgeDev : styles.urlBadge}>
-                    {isOngoing ? 'In Dev' : 'Live'}
-                  </span>
-                </div>
-              </div>
-
-              <div className={styles.imageStage}>
-                {screens.map((screen, idx) => (
-                  <div
-                    key={screen.src}
-                    className={`${styles.slide} ${activeIndex === idx ? styles.slideActive : ''}`}
-                    aria-hidden={activeIndex !== idx}
-                  >
+            {isMobileSlide ? (
+              <div className={styles.mobileStageWrap}>
+                <div
+                  className={styles.mobileFrame}
+                  style={{
+                    transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+                  }}
+                >
+                  <div className={styles.mobileSpeaker} aria-hidden="true"></div>
+                  <div className={styles.mobileViewport}>
                     <Image
-                      src={screen.src}
-                      alt={`${project.title} — ${screen.label}`}
+                      src={activeScreen.src}
+                      alt={`${project.title} — ${activeScreen.label}`}
                       fill
-                      priority={idx === 0}
                       style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                      sizes="(max-width: 1024px) 100vw, 60vw"
+                      sizes="260px"
                     />
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
+            ) : (
+              <div
+                className={styles.browserFrame}
+                style={{
+                  transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+                }}
+              >
+                <div className={styles.browserBar}>
+                  <div className={styles.browserDots}>
+                    <span className={styles.dotRed}></span>
+                    <span className={styles.dotYellow}></span>
+                    <span className={styles.dotGreen}></span>
+                  </div>
+                  <div className={styles.browserUrl}>
+                    <span>{project.title} · {activeScreen.label}</span>
+                    <span className={isOngoing ? styles.urlBadgeDev : styles.urlBadge}>
+                      {isOngoing ? 'In Dev' : isEcosystem ? 'App Suite' : 'Live'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className={`${styles.imageStage} ${isEcosystem ? styles.imageStageEcosystem : ''}`}>
+                  <Image
+                    src={activeScreen.src}
+                    alt={`${project.title} — ${activeScreen.label}`}
+                    fill
+                    priority
+                    style={{ objectFit: 'cover', objectPosition: 'center top' }}
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                  />
+                </div>
+              </div>
+            )}
 
             {activeScreen?.caption && (
               <p className={styles.previewCaption}>

@@ -117,6 +117,77 @@
   color: #B45309;
 }
 
+.ecosystemBadge {
+  color: #14532D;
+  background: rgba(20, 83, 45, 0.08);
+  border-color: rgba(20, 83, 45, 0.22);
+}
+
+.ecosystemDot {
+  background-color: #14532D;
+  animation: pulseGreen 2s ease-in-out infinite;
+}
+
+@keyframes pulseGreen {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(20, 83, 45, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(20, 83, 45, 0);
+  }
+}
+
+.imageStageEcosystem {
+  aspect-ratio: 1440 / 900;
+  background: #F4F6F3;
+}
+
+.mobileStageWrap {
+  width: 100%;
+  background: linear-gradient(145deg, #EEF6F0 0%, #FBF5DF 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileFrame {
+  width: 100%;
+  max-width: 240px;
+  border: 6px solid #181818;
+  border-radius: 26px;
+  background: #181818;
+  overflow: hidden;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.2);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobileSpeaker {
+  width: 100%;
+  height: 14px;
+  background: #181818;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileSpeaker::after {
+  content: "";
+  width: 34%;
+  height: 4px;
+  background: #333333;
+  border-radius: 9999px;
+}
+
+.mobileViewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1080 / 2400;
+  background: #FFFFFF;
+}
+
 /* Main Card */
 .card {
   background: #FFFFFF;

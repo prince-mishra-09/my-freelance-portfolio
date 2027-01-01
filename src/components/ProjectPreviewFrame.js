@@ -2,6 +2,7 @@ import Image from 'next/image';
 import styles from './ProjectPreviewFrame.module.css';
 
 const BACKDROP_MAP = {
+  'city-express': 'linear-gradient(145deg, #EEF6F0 0%, #FBF5DF 100%)',
   'atelier-kora': 'linear-gradient(145deg, #F3ECE0 0%, #E7DDD0 100%)',
   'agrawal-dental': 'linear-gradient(145deg, #EEF4FF 0%, #E1F5EE 100%)',
   'gourmet-noir': 'linear-gradient(145deg, #211A15 0%, #14110F 100%)',

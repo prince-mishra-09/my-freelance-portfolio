@@ -40,6 +40,13 @@ const services = [
   },
   {
     num: "06",
+    id: "app-development",
+    title: "Mobile App & Delivery Ecosystems",
+    description: "For startups & local brands needing connected Customer Apps, Partner KDS dashboards, live GPS tracking, and Web Admin Hubs.",
+    href: "/work/city-express"
+  },
+  {
+    num: "07",
     id: "redesign",
     title: "Website Redesign & Conversion Overhaul",
     description: "For established businesses whose current website is slow, outdated, looks broken on smartphones, or brings zero enquiries.",
