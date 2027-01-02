@@ -1,8 +1,120 @@
 .footer {
-  border-top: 1px solid var(--border-color);
-  padding: var(--space-12) 0 var(--space-6);
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid rgba(200, 250, 75, 0.45);
+  padding: var(--space-8) 0 var(--space-6);
   margin-top: var(--space-12);
-  background-color: var(--bg-primary);
+  background-color: var(--brand-dark);
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(200, 250, 75, 0.14), transparent 38%),
+    radial-gradient(circle at 88% 86%, rgba(132, 204, 22, 0.1), transparent 38%);
+  color: #F6F7F3;
+}
+
+.footerContainer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Top Callout Strip inside Footer (~25-30% brand lime combo) */
+.footerCtaStrip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  margin-bottom: var(--space-8);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(200, 250, 75, 0.14) 0%, rgba(255, 255, 255, 0.03) 65%);
+  border: 1px solid rgba(200, 250, 75, 0.28);
+}
+
+@media (min-width: 768px) {
+  .footerCtaStrip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-5) var(--space-6);
+    gap: var(--space-6);
+  }
+}
+
+.footerCtaText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 560px;
+}
+
+.footerCtaEyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--brand-lime);
+}
+
+.footerCtaTitle {
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.footerCtaActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.footerPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  background-color: var(--brand-lime);
+  color: var(--brand-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  border: 1px solid var(--brand-lime);
+  box-shadow: 0 8px 24px rgba(200, 250, 75, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footerPrimaryBtn:hover {
+  background-color: #D4FF66;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(200, 250, 75, 0.34);
+  opacity: 1;
+}
+
+.footerSecondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #F6F7F3;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.footerSecondaryBtn:hover {
+  border-color: var(--brand-lime);
+  color: var(--brand-lime);
+  background-color: rgba(200, 250, 75, 0.1);
+  transform: translateY(-2px);
+  opacity: 1;
 }
 
 .footerTop {
@@ -25,25 +137,71 @@
 }
 
 .logo {
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.05em;
-  display: block;
-  margin-bottom: var(--space-2);
-  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.logo:hover {
+  opacity: 1;
 }
 
 .tagline {
-  color: var(--text-secondary);
+  color: #B8BEB0;
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.6;
   margin-bottom: var(--space-3);
 }
 
 .locationTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.8125rem;
-  color: var(--text-primary);
+  color: #F6F7F3;
   font-weight: 500;
+  margin-bottom: var(--space-4);
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--brand-lime);
+  box-shadow: 0 0 0 4px rgba(200, 250, 75, 0.22);
+}
+
+/* Social Icon Buttons */
+.socialRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.socialBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #161915;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F6F7F3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.socialBtn:hover {
+  background-color: var(--brand-lime);
+  border-color: var(--brand-lime);
+  color: var(--brand-dark);
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.socialWhatsApp {
+  color: #4ADE80;
+  border-color: rgba(74, 222, 128, 0.28);
 }
 
 .links {
@@ -61,11 +219,12 @@
 }
 
 .columnTitle {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   margin-bottom: var(--space-4);
-  color: var(--text-secondary);
+  color: var(--brand-lime);
   font-weight: 700;
 }
 
@@ -78,8 +237,8 @@
 .linkColumn a {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-primary);
-  transition: color 0.2s ease;
+  color: #E7EBE0;
+  transition: color 0.2s ease, transform 0.2s ease;
   display: inline-flex;
   align-items: center;
 }
@@ -90,25 +249,26 @@
 }
 
 .linkColumn a:hover {
-  color: var(--accent-color);
+  color: var(--brand-lime);
+  opacity: 1;
 }
 
 .whatsAppLink {
-  color: #15803D !important;
+  color: #4ADE80 !important;
   font-weight: 600 !important;
 }
 
 .whatsAppLink:hover {
-  color: #16A34A !important;
+  color: var(--brand-lime) !important;
 }
 
 .footerBottom {
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding-top: var(--space-6);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  color: var(--text-secondary);
+  color: #9EA495;
   font-size: 0.8125rem;
 }
 
@@ -120,8 +280,13 @@
   }
 }
 
+.limeDot {
+  color: var(--brand-lime);
+  font-weight: 800;
+}
+
 .bottomNote {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--text-secondary);
+  color: #A9B19D;
 }

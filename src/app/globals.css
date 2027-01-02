@@ -1,10 +1,15 @@
 :root {
-  --bg-primary: #F7F7F5;
-  --text-primary: #111111;
-  --text-secondary: #666666;
-  --border-color: #E6E6E3;
-  --accent-color: #3157FF;
-  
+  --bg-primary: #F6F7F3;
+  --text-primary: #0C0D0C;
+  --text-secondary: #585D52;
+  --border-color: #E2E5DB;
+  --accent-color: #4D7C0F;
+  --brand-lime: #C8FA4B;
+  --brand-lime-mid: #84CC16;
+  --brand-dark: #0C0D0C;
+  --accent-soft: rgba(132, 204, 22, 0.12);
+  --accent-border: rgba(132, 204, 22, 0.34);
+
   --font-primary: var(--font-geist-sans), Inter, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 
@@ -22,6 +27,11 @@
   --space-12: 6rem;
   --space-16: 8rem;
   --space-24: 12rem;
+}
+
+::selection {
+  background-color: var(--brand-lime);
+  color: var(--brand-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -101,12 +111,15 @@ button {
   border-radius: 9999px;
   font-weight: 500;
   font-size: 1rem;
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+  border: 1px solid var(--text-primary);
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  opacity: 0.9;
+  opacity: 0.96;
+  border-color: var(--brand-lime);
+  box-shadow: 0 8px 22px rgba(12, 13, 12, 0.14), 0 0 0 3px rgba(200, 250, 75, 0.28);
 }
 
 .btn-secondary {
@@ -125,11 +138,39 @@ button {
 
 .btn-secondary:hover {
   background-color: var(--border-color);
+  border-color: #CBD0C1;
 }
 
 .btn-accent {
-  background-color: var(--accent-color);
-  color: #FFFFFF;
+  background-color: var(--brand-lime);
+  color: var(--brand-dark);
+  border: 1px solid rgba(12, 13, 12, 0.12);
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(132, 204, 22, 0.22);
+}
+
+.btn-accent:hover {
+  background-color: #B8F035;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(132, 204, 22, 0.32);
+  opacity: 1;
+}
+
+.brand-highlight {
+  background-image: linear-gradient(
+    transparent 64%,
+    rgba(200, 250, 75, 0.65) 64%,
+    rgba(200, 250, 75, 0.65) 92%,
+    transparent 92%
+  );
+  padding: 0 4px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.brand-dot {
+  color: var(--brand-lime-mid);
 }
 
 .section {
@@ -148,6 +189,6 @@ button {
 
 /* Accessibility */
 :focus-visible {
-  outline: 2px solid var(--accent-color);
+  outline: 2px solid var(--brand-lime-mid);
   outline-offset: 2px;
 }

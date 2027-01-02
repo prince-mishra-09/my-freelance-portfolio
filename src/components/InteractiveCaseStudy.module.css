@@ -759,7 +759,7 @@
 .overallFill {
   height: 100%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #111111 0%, #3157FF 100%);
+  background: linear-gradient(90deg, #0C0D0C 0%, #84CC16 100%);
 }
 
 .phasesList {
@@ -835,7 +835,7 @@
 }
 
 .status_in_progress {
-  background: rgba(49, 87, 255, 0.1);
+  background: var(--accent-soft);
   color: var(--accent-color);
 }
 
@@ -1247,6 +1247,7 @@
 
 .nextLink:hover .nextArrow {
   transform: translateX(8px);
+  color: var(--brand-lime);
 }
 
 /* Lightbox Modal */

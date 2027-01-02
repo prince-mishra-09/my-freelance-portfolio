@@ -64,7 +64,15 @@
 }
 
 .badgeIcon {
-  font-size: 1.25rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -118,13 +126,16 @@
 }
 
 .contactLinks a:hover {
-  border-color: var(--text-primary);
+  border-color: var(--brand-lime-mid);
+  background-color: rgba(200, 250, 75, 0.08);
   transform: translateX(3px);
   opacity: 1;
 }
 
 .channelIcon {
   font-size: 1.125rem;
+  display: inline-flex;
+  align-items: center;
 }
 
 .channelArrow {
@@ -135,10 +146,12 @@
 .whatsAppLink:hover {
   color: #16A34A !important;
   border-color: #25D366 !important;
+  background-color: rgba(37, 211, 102, 0.06) !important;
 }
 
 .emailLink:hover {
-  color: var(--accent-color) !important;
+  color: var(--brand-dark) !important;
+  border-color: var(--brand-lime-mid) !important;
 }
 
 /* Form Area */

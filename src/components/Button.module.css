@@ -24,12 +24,30 @@
 }
 
 .primary {
-  background-color: var(--text-primary);
+  background-color: var(--brand-dark);
   color: var(--bg-primary);
+  border-color: var(--brand-dark);
 }
 
 .primary:hover {
-  opacity: 0.9;
+  opacity: 0.96;
+  border-color: var(--brand-lime);
+  box-shadow: 0 8px 22px rgba(12, 13, 12, 0.14), 0 0 0 3px rgba(200, 250, 75, 0.28);
+}
+
+.accent {
+  background-color: var(--brand-lime);
+  color: var(--brand-dark);
+  border-color: rgba(12, 13, 12, 0.14);
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(132, 204, 22, 0.22);
+}
+
+.accent:hover {
+  background-color: #B8F035;
+  border-color: var(--brand-dark);
+  box-shadow: 0 12px 26px rgba(132, 204, 22, 0.34);
+  opacity: 1;
 }
 
 .secondary {

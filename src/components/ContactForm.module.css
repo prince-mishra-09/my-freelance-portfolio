@@ -1,9 +1,10 @@
 .formCard {
   background: #FFFFFF;
   border: 1px solid var(--border-color);
+  border-top: 3px solid var(--brand-lime);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 12px 32px rgba(12, 13, 12, 0.05);
 }
 
 /* Tab Header */
@@ -27,10 +28,10 @@
 }
 
 .tabActive {
-  background: #FFFFFF;
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  background: rgba(200, 250, 75, 0.28);
+  color: var(--brand-dark);
+  border: 1px solid rgba(132, 204, 22, 0.52);
+  box-shadow: 0 2px 8px rgba(132, 204, 22, 0.14);
 }
 
 .form {
@@ -102,7 +103,8 @@
 
 .input:focus, .select:focus, .textarea:focus {
   outline: none;
-  border-color: var(--text-primary);
+  border-color: var(--brand-lime-mid);
+  box-shadow: 0 0 0 3px rgba(200, 250, 75, 0.28);
   background-color: #FFFFFF;
 }
 
@@ -179,19 +181,23 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  background-color: var(--text-primary);
-  color: var(--bg-primary);
+  background-color: var(--brand-lime);
+  color: var(--brand-dark);
+  border: 1px solid rgba(12, 13, 12, 0.14);
   padding: 14px 24px;
   border-radius: 9999px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1rem;
   cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 8px 22px rgba(132, 204, 22, 0.24);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .submitBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  opacity: 0.95;
+  background-color: #B8F035;
+  border-color: var(--brand-dark);
+  box-shadow: 0 12px 26px rgba(132, 204, 22, 0.34);
 }
 
 .submitBtn:disabled {
@@ -208,8 +214,8 @@
 .spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: #FFFFFF;
+  border: 2px solid rgba(12, 13, 12, 0.2);
+  border-top-color: var(--brand-dark);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -230,7 +236,7 @@
 }
 
 .lockIcon {
-  color: #16A34A;
+  color: var(--accent-color);
   flex-shrink: 0;
 }
 
@@ -270,8 +276,9 @@
 .successIcon {
   width: 56px;
   height: 56px;
-  background-color: #DCFCE7;
-  color: #16A34A;
+  background-color: var(--brand-lime);
+  color: var(--brand-dark);
+  border: 1px solid rgba(12, 13, 12, 0.12);
   border-radius: 50%;
   display: flex;
   align-items: center;

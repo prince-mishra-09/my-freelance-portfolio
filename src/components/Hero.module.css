@@ -4,6 +4,12 @@
   display: flex;
   align-items: center;
   overflow: hidden;
+  background-color: var(--bg-primary);
+  background-image:
+    linear-gradient(to right, rgba(12, 13, 12, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 13, 12, 0.032) 1px, transparent 1px),
+    radial-gradient(circle at 82% 18%, rgba(200, 250, 75, 0.14), transparent 46%);
+  background-size: 64px 64px, 64px 64px, 100% 100%;
 }
 
 .container {
@@ -45,7 +51,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--accent-color);
+  background-color: var(--brand-lime-mid);
+  box-shadow: 0 0 0 3px rgba(200, 250, 75, 0.35);
 }
 
 .waIcon {

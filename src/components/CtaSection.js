@@ -22,7 +22,7 @@ export default function CtaSection() {
         </div>
 
         <h2 className={styles.headline}>
-          Your website should do more<br className={styles.break} /> than just exist.
+          Your website should do <span className="brand-highlight">more</span><br className={styles.break} /> than just exist<span className="brand-dot">.</span>
         </h2>
         
         <p className={styles.supportingCopy}>
@@ -30,7 +30,7 @@ export default function CtaSection() {
         </p>
         
         <div className={styles.buttonGroup}>
-          <Button href="/contact" variant="primary" className={styles.primaryButton}>
+          <Button href="/contact" variant="accent" className={styles.primaryButton}>
             Start Your Project &rarr;
           </Button>
           <a 

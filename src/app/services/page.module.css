@@ -78,9 +78,12 @@
 
 .serviceNumber {
   font-family: var(--font-mono);
-  font-size: 1.25rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--brand-lime);
+  background: var(--brand-dark);
+  padding: 4px 10px;
+  border-radius: 8px;
 }
 
 .badge {
@@ -89,7 +92,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--accent-color);
-  background: rgba(49, 87, 255, 0.08);
+  background: var(--accent-soft);
   padding: 4px 10px;
   border-radius: 9999px;
   font-weight: 600;
@@ -175,7 +178,7 @@
 }
 
 .check {
-  color: #16A34A;
+  color: var(--accent-color);
   font-weight: bold;
 }
 
@@ -269,15 +272,22 @@
 .teaserBtn {
   display: inline-flex;
   align-items: center;
-  background-color: var(--text-primary);
-  color: var(--bg-primary);
+  background-color: var(--brand-lime);
+  color: var(--brand-dark);
+  border: 1px solid rgba(12, 13, 12, 0.14);
   padding: var(--space-3) var(--space-5);
   border-radius: 9999px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9375rem;
   white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(132, 204, 22, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .teaserBtn:hover {
-  opacity: 0.9;
+  background-color: #B8F035;
+  border-color: var(--brand-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(132, 204, 22, 0.34);
+  opacity: 1;
 }

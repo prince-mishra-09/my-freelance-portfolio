@@ -64,7 +64,7 @@ export async function POST(request) {
     // 5. Construct Clean HTML Email
     const htmlContent = `
       <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111; max-width: 600px; border: 1px solid #e5e5e5; border-radius: 8px; padding: 24px;">
-        <h2 style="color: #3157FF; margin-top: 0;">New Project Inquiry — XWAKED</h2>
+        <h2 style="color: #0C0D0C; margin-top: 0;">New Project Inquiry — xwaked<span style="color: #84CC16;">.</span></h2>
         <p>A new potential client submitted an inquiry on <strong>xwaked.com</strong>:</p>
         
         <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">

@@ -70,7 +70,7 @@ export default function ServicesSection() {
         }}>
           Tailored Solutions
         </div>
-        <h2 className={styles.title}>What I build for Indian businesses</h2>
+        <h2 className={styles.title}>What I build for <span className="brand-highlight">Indian businesses</span><span className="brand-dot">.</span></h2>
         <p className={styles.subtitle}>
           From a first credible presence to a high-converting digital storefront, every website is engineered around your specific industry, your buyers, and the action that matters most.
         </p>

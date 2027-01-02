@@ -18,7 +18,7 @@ export default function Hero() {
           <h1 className={styles.headline}>
             Websites that make <br className={styles.desktopBreak} />
             businesses look worth <br className={styles.desktopBreak} />
-            choosing.
+            <span className="brand-highlight">choosing</span><span className="brand-dot">.</span>
           </h1>
           
           <p className={styles.description}>
@@ -26,7 +26,7 @@ export default function Hero() {
           </p>
           
           <div className={styles.ctaGroup}>
-            <Button href="/contact" variant="primary" className={styles.primaryCta}>
+            <Button href="/contact" variant="accent" className={styles.primaryCta}>
               Start Your Project &rarr;
             </Button>
             <Button href="/pricing" variant="secondary" className={styles.secondaryCta}>

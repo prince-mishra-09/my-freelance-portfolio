@@ -20,7 +20,7 @@ export default function WorkSection() {
     <Section id="work" className={styles.workSection}>
       
       <div className={styles.header}>
-        <h2 className={styles.title}>Selected work</h2>
+        <h2 className={styles.title}>Selected <span className="brand-highlight">work</span><span className="brand-dot">.</span></h2>
         <p className={styles.subtitle}>
           Live websites and interactive experiences across 3D fashion, dental &amp; healthcare clinics, fine dining, accounting firms, interiors, and retail showrooms.
         </p>

@@ -1106,6 +1106,7 @@
 
 .nextLink:hover .nextArrow {
   transform: translateX(8px);
+  color: var(--brand-lime);
 }
 
 /* Lightbox */

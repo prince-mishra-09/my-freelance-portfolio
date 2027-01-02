@@ -10,7 +10,7 @@ export default function PricingSection({ showTitle = true, showFaqLink = true })
       {showTitle && (
         <div className={styles.header}>
           <div className={styles.eyebrowBadge}>Transparent Pricing</div>
-          <h2 className={styles.title}>Clear, honest investment. No hidden surprises.</h2>
+          <h2 className={styles.title}>Clear, honest investment. <span className="brand-highlight">No hidden surprises</span><span className="brand-dot">.</span></h2>
           <p className={styles.subtitle}>
             Indian business owners deserve transparent pricing with zero mystery. Every package is custom-designed, fast, mobile-first, and built to turn visitors into enquiries.
           </p>

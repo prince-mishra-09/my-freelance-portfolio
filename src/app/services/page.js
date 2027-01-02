@@ -182,7 +182,7 @@ export default function ServicesPage() {
                   </div>
 
                   <div className={styles.actionGroup}>
-                    <Link href="/contact" className="btn-primary">
+                    <Link href="/contact" className="btn-primary btn-accent">
                       Start This Project &rarr;
                     </Link>
                     {svc.exampleLink && (

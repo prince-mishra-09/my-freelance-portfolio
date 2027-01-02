@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { WhatsAppIcon } from "./Icons";
+import XwakedLogo from "./XwakedLogo";
 import styles from "./Navbar.module.css";
 
 export default function Navbar() {
@@ -42,8 +43,8 @@ export default function Navbar() {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.navContainer}`}>
-        <Link href="/" className={styles.logo} aria-label="XWAKED Home" onClick={closeMenu}>
-          XWAKED
+        <Link href="/" className={styles.logo} aria-label="xwaked Home" onClick={closeMenu}>
+          <XwakedLogo variant="light" size="md" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -65,7 +66,7 @@ export default function Navbar() {
         {/* Desktop CTA & Mobile Toggle */}
         <div className={styles.headerRight}>
           <div className={styles.navCta}>
-            <Link href="/contact" className="btn-primary">
+            <Link href="/contact" className="btn-primary btn-accent">
               Start a Project &rarr;
             </Link>
           </div>

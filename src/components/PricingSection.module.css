@@ -15,11 +15,11 @@
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--accent-color);
-  background: rgba(49, 87, 255, 0.08);
+  background: var(--accent-soft);
   padding: 4px 12px;
   border-radius: 9999px;
   margin-bottom: var(--space-3);
-  border: 1px solid rgba(49, 87, 255, 0.2);
+  border: 1px solid var(--accent-border);
 }
 
 .title {
@@ -66,22 +66,24 @@
 }
 
 .popularCard {
-  border: 2px solid var(--text-primary);
+  border: 2px solid var(--brand-dark);
   background: #FFFFFF;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 18px 44px rgba(12, 13, 12, 0.08), 0 0 0 4px rgba(200, 250, 75, 0.16);
 }
 
 .badge {
   position: absolute;
   top: -14px;
   left: var(--space-6);
-  background-color: var(--text-primary);
-  color: var(--bg-primary);
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 4px 12px;
+  background-color: var(--brand-dark);
+  color: var(--brand-lime);
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 5px 12px;
   border-radius: 9999px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.06em;
 }
 
 .cardHeader {
@@ -243,19 +245,22 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  background-color: var(--text-primary);
-  color: var(--bg-primary);
+  background-color: var(--brand-lime);
+  color: var(--brand-dark);
+  border: 1px solid rgba(12, 13, 12, 0.12);
   padding: var(--space-3) var(--space-4);
   border-radius: 9999px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9375rem;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   text-align: center;
 }
 
 .primaryBtn:hover {
   transform: translateY(-2px);
-  opacity: 0.95;
+  background-color: #B8F035;
+  box-shadow: 0 8px 20px rgba(132, 204, 22, 0.3);
+  opacity: 1;
 }
 
 .secondaryBtn {

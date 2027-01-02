@@ -3,69 +3,46 @@
   bottom: 24px;
   right: 24px;
   z-index: 99;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(18px) scale(0.85);
+  pointer-events: none;
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
 }
 
 .button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background-color: #25D366;
-  color: #FFFFFF;
-  padding: 10px 18px 10px 14px;
-  border-radius: 9999px;
-  font-weight: 600;
-  font-size: 0.875rem;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.button:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
-  background-color: #22BF5B;
-  opacity: 1;
-}
-
-.iconWrapper {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: #25D366;
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38), 0 0 0 2px rgba(255, 255, 255, 0.85);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+  text-decoration: none;
+}
+
+.button:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 14px 32px rgba(37, 211, 102, 0.48), 0 0 0 3px rgba(200, 250, 75, 0.65);
+  background-color: #20BD5A;
+  opacity: 1;
 }
 
 .icon {
-  width: 22px;
-  height: 22px;
-}
-
-.text {
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.onlinePulse {
-  width: 8px;
-  height: 8px;
-  background-color: #FFFFFF;
-  border-radius: 50%;
-  animation: pulse 2s infinite ease-in-out;
-  flex-shrink: 0;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.4);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(0.9);
-    opacity: 0.8;
-  }
+  width: 26px;
+  height: 26px;
+  display: block;
 }
 
 @media (max-width: 640px) {
@@ -73,12 +50,21 @@
     bottom: 18px;
     right: 18px;
   }
-  
+
   .button {
-    padding: 10px 14px;
+    width: 50px;
+    height: 50px;
   }
 
-  .text {
-    font-size: 0.8125rem;
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .button {
+    transition: none;
   }
 }

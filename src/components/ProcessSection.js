@@ -36,7 +36,7 @@ export default function ProcessSection() {
     <Section id="process" className={styles.processSection} background="secondary">
       
       <div className={styles.header}>
-        <h2 className={styles.title}>A simple process. No mystery.</h2>
+        <h2 className={styles.title}>A simple process. <span className="brand-highlight">No mystery</span><span className="brand-dot">.</span></h2>
         <p className={styles.subtitle}>
           You shouldn&apos;t need to wonder what happens after you say yes. Here&apos;s how a typical project moves from idea to launch.
         </p>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="limeGlow" cx="72%" cy="28%" r="58%">
+      <stop offset="0%" stop-color="#C8FA4B" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#C8FA4B" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="limeGlowBL" cx="22%" cy="80%" r="48%">
+      <stop offset="0%" stop-color="#C8FA4B" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#0C0D0C" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M 64 0 L 0 0 0 64" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <mask id="cutX">
+      <rect x="-220" y="-220" width="440" height="440" fill="white"/>
+      <path d="M 54 -146 L 138 -146 Q 150 -146 143 -135 L -52 135 Q -60 146 -72 146 L -138 146 Q -150 146 -143 135 L 44 -135 Q 50 -146 54 -146 Z"
+            fill="black" stroke="black" stroke-width="32" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+
+  <!-- Matte Charcoal Carbon Background (matching user's thumbnails) -->
+  <rect width="1024" height="1024" fill="#0C0D0C"/>
+  <rect width="1024" height="1024" fill="url(#grid)"/>
+  <rect width="1024" height="1024" fill="url(#limeGlow)"/>
+  <rect width="1024" height="1024" fill="url(#limeGlowBL)"/>
+
+  <!-- Subtle Hairline Frame -->
+  <rect x="44" y="44" width="936" height="936" rx="52" fill="none" stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="1.5"/>
+
+  <!-- Geometric Bold X Monogram (Pure White + Acid Lime, Zero Extra Colors) -->
+  <g transform="translate(512, 392)">
+    <!-- Subtle faint circle guide -->
+    <circle cx="0" cy="0" r="186" fill="none" stroke="#C8FA4B" stroke-opacity="0.1" stroke-width="1"/>
+
+    <!-- Pure White descending diagonal arm (masked cleanly ONLY where lime blade crosses) -->
+    <g mask="url(#cutX)">
+      <path d="M -140 -146 L -60 -146 Q -48 -146 -40 -135 L 146 135 Q 152 146 140 146 L 60 146 Q 48 146 40 135 L -146 -135 Q -152 -146 -140 -146 Z"
+            fill="#FFFFFF"/>
+    </g>
+
+    <!-- Solid Acid Lime ascending primary blade -->
+    <path d="M 60 -146 L 140 -146 Q 152 -146 144 -135 L -48 135 Q -56 146 -68 146 L -140 146 Q -152 146 -144 135 L 48 -135 Q 54 -146 60 -146 Z"
+          fill="#C8FA4B"/>
+
+    <!-- Signature negative-space core notch -->
+    <polygon points="0,-24 16,0 0,24 -16,0" fill="#0C0D0C"/>
+  </g>
+
+  <!-- Bold Wordmark -->
+  <text x="500" y="698" text-anchor="middle"
+        font-family="'Segoe UI Variable Display', 'Bahnschrift', sans-serif"
+        font-size="162" font-weight="800" letter-spacing="-7"
+        fill="#FFFFFF">xwaked</text>
+  <circle cx="776" cy="686" r="12" fill="#C8FA4B"/>
+
+  <!-- Clean Pill Subtitle (matching thumbnail badge style) -->
+  <rect x="336" y="746" width="352" height="44" rx="22" fill="#141613" stroke="#C8FA4B" stroke-opacity="0.34" stroke-width="1.2"/>
+  <circle cx="366" cy="768" r="5" fill="#C8FA4B"/>
+  <text x="524" y="774" text-anchor="middle"
+        font-family="'Cascadia Mono', 'Consolas', monospace"
+        font-size="15.5" font-weight="600" letter-spacing="3"
+        fill="#D9DCCF">DIGITAL AGENCY</text>
+</svg>

@@ -38,7 +38,7 @@ export default function TrustSection() {
         }}>
           Credibility & Peace of Mind
         </div>
-        <h2 className={styles.title}>Built with real trust in mind.</h2>
+        <h2 className={styles.title}>Built with <span className="brand-highlight">real trust</span> in mind<span className="brand-dot">.</span></h2>
         <p className={styles.subtitle}>
           In India, business relationships are built on accountability. We make working together straightforward, transparent, and respectful of your investment.
         </p>

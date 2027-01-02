@@ -14,6 +14,10 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport = {
+  themeColor: '#0C0D0C',
+};
+
 export const metadata = {
   metadataBase: new URL('https://xwaked.com'),
   title: "Xwaked — Websites That Make Indian Businesses Look Worth Choosing",
@@ -56,7 +60,7 @@ export default function RootLayout({ children }) {
     "@type": "ProfessionalService",
     "name": "XWAKED",
     "url": "https://xwaked.com",
-    "logo": "https://xwaked.com/icon.svg",
+    "logo": "https://xwaked.com/images/xwaked-brand/xwaked-icon.png",
     "image": "https://xwaked.com/opengraph-image.png",
     "description": "Custom web design and full-stack development for Indian clinics, professional firms, showrooms, and premium businesses.",
     "telephone": "+91-9889338352",
@@ -74,7 +78,9 @@ export default function RootLayout({ children }) {
     },
     "areaServed": "India",
     "sameAs": [
-      "https://api.whatsapp.com/send?phone=919889338352"
+      "https://api.whatsapp.com/send?phone=919889338352",
+      "https://www.instagram.com/az.xwaked",
+      "https://www.facebook.com/profile.php?id=61598239775926"
     ]
   };
 

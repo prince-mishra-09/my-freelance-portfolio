@@ -1,0 +1,93 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+  user-select: none;
+}
+
+.markWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 9px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand:hover .markWrap {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.markSvg {
+  display: block;
+}
+
+.textGroup {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.wordmark {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.sm .wordmark {
+  font-size: 1.2rem;
+}
+
+.md .wordmark {
+  font-size: 1.375rem;
+}
+
+.lg .wordmark {
+  font-size: 1.65rem;
+}
+
+.light .wordmark {
+  color: #0C0D0C;
+}
+
+.light .dot {
+  color: #84CC16;
+}
+
+.dark .wordmark {
+  color: #FFFFFF;
+}
+
+.dark .dot {
+  color: #C8FA4B;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #0C0D0C;
+  color: #F6F7F3;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+}
+
+.dark .badge {
+  background-color: #141613;
+  border: 1px solid rgba(200, 250, 75, 0.32);
+  color: #D9DCCF;
+}
+
+.badgeDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #C8FA4B;
+}
